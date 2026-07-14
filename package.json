@@ -10,8 +10,9 @@
     "dev": "astro dev",
     "dev:cloudflare": "pnpm build && wrangler pages dev dist",
     "build": "pnpm validate:data && astro build",
+    "deploy:pages": "wrangler pages deploy dist --project-name=xiluo-bridge",
     "preview": "astro preview",
-    "validate:data": "node scripts/validate-data.ts",
+    "validate:data": "node scripts/validate-data.mjs",
     "check": "astro check",
     "typegen:worker": "wrangler types"
   },

@@ -418,8 +418,9 @@ Astro Sitemap會在建置時為靜態頁面和透過`getStaticPaths()`生成的�
   "scripts": {
     "dev": "astro dev",
     "build": "pnpm validate:data && astro build",
+    "deploy:pages": "wrangler pages deploy dist --project-name=xiluo-bridge",
     "preview": "astro preview",
-    "validate:data": "tsx scripts/validate-data.ts",
+    "validate:data": "node scripts/validate-data.mjs",
     "check": "astro check"
   }
 }
@@ -440,7 +441,7 @@ xiluo-bridge/
 │   └── maps/
 │
 ├── scripts/
-│   ├── validate-data.ts
+│   ├── validate-data.mjs
 │   ├── check-stale-data.ts
 │   └── generate-sun-times.ts
 │

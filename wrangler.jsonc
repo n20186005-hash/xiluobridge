@@ -3,16 +3,5 @@
   "name": "xiluo-bridge",
   "pages_build_output_dir": "./dist",
   "compatibility_date": "2026-07-14",
-  "compatibility_flags": ["nodejs_compat"],
-  "observability": {
-    "enabled": true,
-    "logs": {
-      "enabled": true,
-      "head_sampling_rate": 1
-    },
-    "traces": {
-      "enabled": true,
-      "head_sampling_rate": 0.01
-    }
-  }
+  "compatibility_flags": ["nodejs_compat"]
 }

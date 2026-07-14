@@ -24,7 +24,7 @@ pnpm build      # 驗證資料 + 建置到 dist/
 pnpm preview    # 預覽建置結果
 ```
 
-`pnpm build` 會先執行 `scripts/validate-data.ts`：
+`pnpm build` 會先執行 `scripts/validate-data.mjs`：
 
 - 經緯度超出西螺區域、Google Place ID 格式錯誤 → 建置失敗
 - 地點缺少來源 → 警告
@@ -35,10 +35,14 @@ pnpm preview    # 預覽建置結果
 | --- | --- |
 | Production branch | `main` |
 | Build command | `pnpm build` |
+| Deploy command | `pnpm deploy:pages` |
+| Non-production deploy command | `pnpm deploy:pages` |
 | Build output directory | `dist` |
 | Node version | `22.12.0` |
 
 `functions/api/weather.js` 會部署為 `/api/weather`，不需要 API 密鑰；回應由 Cloudflare 快取。
+
+這是 Cloudflare Pages 專案，部署命令不可使用 `wrangler deploy`（Workers 命令）。若使用 Workers Builds 連接 Git，請到 **Settings → Build** 將正式與非正式分支的部署命令都設為 `pnpm deploy:pages`。
 
 自訂網域 `xiluobridge.com`；`www` 與 `*.pages.dev` 301 轉址到主網域。
 
