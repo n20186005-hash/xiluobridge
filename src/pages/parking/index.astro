@@ -1,0 +1,107 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHeader from "../../components/common/PageHeader.astro";
+import NavigateButtons from "../../components/common/NavigateButtons.astro";
+import parkingData from "../../data/parking.json";
+
+const typeLabels: Record<string, string> = {
+  public: "公共停車場",
+  roadside: "路邊停車",
+  private: "民營停車場",
+};
+
+const suitableLabels: Record<string, string> = {
+  family: "適合親子",
+  elderly: "適合長輩",
+  photo: "靠近拍照點",
+};
+---
+
+<BaseLayout
+  title="西螺大橋停車資訊：停車場、費用與步行時間"
+  description="西螺大橋停車攻略：南端廣場停車場、蝴蝶公園與延平老街周邊車位，含費用、步行時間、活動日注意事項與導航連結。"
+  path="/parking/"
+>
+  <PageHeader
+    title="停車資訊"
+    intro="一般日建議直接停大橋南端廣場停車場，步行 2 分鐘即達橋頭；大型活動日南端停車場可能封閉或滿位，建議改停延平老街周邊再步行前往。"
+    crumbs={[{ href: "/parking/", label: "停車資訊" }]}
+  />
+
+  <div class="max-w-4xl mx-auto px-4 mt-8">
+    <ul class="space-y-5">
+      {
+        parkingData.items.map((lot) => (
+          <li class="bg-white border border-ink/10 rounded-xl p-6">
+            <div class="flex items-start justify-between gap-3 flex-wrap">
+              <div>
+                <h2 class="text-lg font-bold text-ink">{lot.name}</h2>
+                <p class="text-sm text-ink/60 mt-0.5">
+                  {typeLabels[lot.type] ?? lot.type}
+                </p>
+              </div>
+              <div class="flex gap-1.5 flex-wrap">
+                {lot.suitableFor.map((tag) => (
+                  <span class="text-xs font-medium text-field-dark bg-field/10 rounded-full px-2.5 py-1">
+                    {suitableLabels[tag] ?? tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <dl class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-4 text-sm">
+              <div class="bg-cream rounded-lg p-3">
+                <dt class="text-xs text-ink/60">收費</dt>
+                <dd class="font-medium text-ink mt-0.5">{lot.fee}</dd>
+              </div>
+              <div class="bg-cream rounded-lg p-3">
+                <dt class="text-xs text-ink/60">開放時間</dt>
+                <dd class="font-medium text-ink mt-0.5">{lot.openingHours}</dd>
+              </div>
+              <div class="bg-cream rounded-lg p-3">
+                <dt class="text-xs text-ink/60">步行到大橋</dt>
+                <dd class="font-medium text-ink mt-0.5">
+                  約 {lot.walkingMinutes} 分鐘
+                </dd>
+              </div>
+              <div class="bg-cream rounded-lg p-3">
+                <dt class="text-xs text-ink/60">距離</dt>
+                <dd class="font-medium text-ink mt-0.5">
+                  約 {lot.distanceMeters} 公尺
+                </dd>
+              </div>
+            </dl>
+
+            <p class="mt-4 text-sm text-ink/70 leading-relaxed">
+              {lot.routeNotes}
+            </p>
+            <p class="mt-2 text-sm text-alert leading-relaxed">
+              <strong>活動日：</strong>
+              {lot.eventDayNotes}
+            </p>
+
+            <div class="mt-4">
+              <NavigateButtons
+                latitude={lot.latitude}
+                longitude={lot.longitude}
+                name={lot.name}
+                travelMode="driving"
+                compact
+              />
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+
+    <section class="mt-10 bg-cream-dark rounded-xl p-6 text-sm text-ink/70 leading-relaxed">
+      <h2 class="font-bold text-ink mb-2">停車小提醒</h2>
+      <ul class="list-disc pl-5 space-y-1.5">
+        <li>車位數、收費與可使用時段以現場公告為準。</li>
+        <li>燈節、文化節等大型活動期間，大橋周邊道路可能實施交通管制，請提早抵達或改搭大眾運輸。</li>
+        <li>堤防道路請依標線停放，勿併排或停在消防通道。</li>
+        <li>機車可停放於南端廣場周邊機車格，上橋機車請依現場動線行駛。</li>
+      </ul>
+    </section>
+  </div>
+</BaseLayout>

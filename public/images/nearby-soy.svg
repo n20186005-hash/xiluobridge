@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="插畫：西螺黑豆醬油的釀造陶甕">
+  <rect width="800" height="500" fill="#f2e8d0"/>
+  <circle cx="120" cy="90" r="40" fill="#f3c15f" opacity="0.8"/>
+  <!-- 磚牆背景 -->
+  <rect x="0" y="150" width="800" height="230" fill="#e0cba6"/>
+  <g stroke="#cbb287" stroke-width="3">
+    <path d="M0 190h800M0 230h800M0 270h800M0 310h800M0 350h800"/>
+    <path d="M100 150v40M300 150v40M500 150v40M700 150v40M200 190v40M400 190v40M600 190v40M100 230v40M300 230v40M500 230v40M700 230v40M200 270v40M400 270v40M600 270v40"/>
+  </g>
+  <!-- 陶甕列 -->
+  <g>
+    <path d="M110 260c-44 0-70 34-70 88 0 62 30 102 70 102s70-40 70-102c0-54-26-88-70-88Z" fill="#8a5a3b"/>
+    <ellipse cx="110" cy="262" rx="42" ry="14" fill="#6e4630"/>
+    <ellipse cx="110" cy="256" rx="46" ry="14" fill="#a9764f"/>
+  </g>
+  <g>
+    <path d="M300 240c-50 0-80 38-80 98 0 70 34 114 80 114s80-44 80-114c0-60-30-98-80-98Z" fill="#9c6a44"/>
+    <ellipse cx="300" cy="242" rx="48" ry="15" fill="#7a5236"/>
+    <ellipse cx="300" cy="236" rx="52" ry="15" fill="#b98d68"/>
+    <path d="M262 300c10-18 28-30 48-32" stroke="#b98d68" stroke-width="8" fill="none" stroke-linecap="round" opacity="0.6"/>
+  </g>
+  <g>
+    <path d="M500 250c-46 0-74 36-74 92 0 66 32 108 74 108s74-42 74-108c0-56-28-92-74-92Z" fill="#8a5a3b"/>
+    <ellipse cx="500" cy="252" rx="44" ry="14" fill="#6e4630"/>
+    <ellipse cx="500" cy="246" rx="48" ry="14" fill="#a9764f"/>
+  </g>
+  <g>
+    <path d="M672 262c-42 0-68 34-68 86 0 60 30 100 68 100s68-40 68-100c0-52-26-86-68-86Z" fill="#9c6a44"/>
+    <ellipse cx="672" cy="264" rx="40" ry="13" fill="#7a5236"/>
+    <ellipse cx="672" cy="258" rx="44" ry="13" fill="#b98d68"/>
+  </g>
+  <!-- 標籤 -->
+  <rect x="272" y="330" width="56" height="70" rx="6" fill="#f2e8d0"/>
+  <text x="300" y="360" text-anchor="middle" font-size="24" font-family="system-ui, 'PingFang TC', sans-serif" fill="#6e4630">醬</text>
+  <text x="300" y="390" text-anchor="middle" font-size="24" font-family="system-ui, 'PingFang TC', sans-serif" fill="#6e4630">油</text>
+  <!-- 地面 -->
+  <rect x="0" y="450" width="800" height="50" fill="#a09884"/>
+</svg>

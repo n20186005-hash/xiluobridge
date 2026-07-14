@@ -1,0 +1,15 @@
+{
+  "name": "西螺大橋玩樂指南",
+  "englishName": "Xiluo Bridge Guide",
+  "tagline": "停車、公廁、天氣與拍照地圖",
+  "slogan": "來西螺大橋𨑨迌",
+  "domain": "https://xiluobridge.com",
+  "disclaimer": "本站為非官方旅遊資訊網站，與雲林縣政府、西螺鎮公所及景點管理單位無隸屬關係。開放、施工及活動資訊請以現場與主管機關最新公告為準。",
+  "bridge": {
+    "name": "西螺大橋",
+    "latitude": 23.8049,
+    "longitude": 120.4596,
+    "googlePlaceId": "ChIJrZs43EK0bjQRK3XsEqYto-Y",
+    "address": "雲林縣西螺鎮大橋路（南端入口）"
+  }
+}

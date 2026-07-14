@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="西螺大橋插畫：紅色鋼桁架橋橫跨濁水溪，前景為稻田">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cfe4ec"/>
+      <stop offset="0.7" stop-color="#f2ead4"/>
+      <stop offset="1" stop-color="#f7e9c6"/>
+    </linearGradient>
+    <linearGradient id="river" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a89a8"/>
+      <stop offset="1" stop-color="#2d7895"/>
+    </linearGradient>
+    <g id="panel" stroke="#c93632" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 360v150M0 360l55 150L110 360"/>
+    </g>
+    <g id="pier">
+      <rect x="-16" y="512" width="32" height="160" rx="6" fill="#b9a98c"/>
+      <rect x="-24" y="500" width="48" height="18" rx="6" fill="#a5936f"/>
+    </g>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <circle cx="1280" cy="180" r="70" fill="#f3c15f" opacity="0.85"/>
+
+  <!-- 遠山與對岸 -->
+  <path d="M0 560c180-40 360-56 560-52s420 24 620 20 320-20 420-32v90H0Z" fill="#7ba173" opacity="0.5"/>
+
+  <!-- 濁水溪 -->
+  <rect x="0" y="580" width="1600" height="180" fill="url(#river)"/>
+  <g stroke="#eaf4f7" stroke-width="5" stroke-linecap="round" opacity="0.5">
+    <path d="M120 630h130M420 660h170M760 620h120M1050 665h150M1330 630h130M240 705h150M620 715h130M980 700h170M1290 720h120"/>
+  </g>
+
+  <!-- 橋墩 -->
+  <use href="#pier" x="180"/>
+  <use href="#pier" x="510"/>
+  <use href="#pier" x="840"/>
+  <use href="#pier" x="1170"/>
+  <use href="#pier" x="1480"/>
+
+  <!-- 桁架 -->
+  <g>
+    <use href="#panel" x="35"/><use href="#panel" x="145"/><use href="#panel" x="255"/>
+    <use href="#panel" x="365"/><use href="#panel" x="475"/><use href="#panel" x="585"/>
+    <use href="#panel" x="695"/><use href="#panel" x="805"/><use href="#panel" x="915"/>
+    <use href="#panel" x="1025"/><use href="#panel" x="1135"/><use href="#panel" x="1245"/>
+    <use href="#panel" x="1355"/><use href="#panel" x="1465"/>
+    <path d="M20 360h1560M20 510h1560" stroke="#c93632" stroke-width="12" stroke-linecap="round" fill="none"/>
+    <path d="M20 528h1560" stroke="#a52a27" stroke-width="10" stroke-linecap="round" fill="none"/>
+  </g>
+
+  <!-- 前景稻田 -->
+  <path d="M0 760h1600v140H0Z" fill="#557a4d"/>
+  <g stroke="#6e9463" stroke-width="6" stroke-linecap="round" opacity="0.8">
+    <path d="M0 800c260 14 540 18 800 12s540-14 800-6"/>
+    <path d="M0 850c260 12 540 16 800 10s540-12 800-4"/>
+  </g>
+
+  <!-- 白鷺鷥 -->
+  <g stroke="#ffffff" stroke-width="6" fill="none" stroke-linecap="round">
+    <path d="M300 200c18-18 36-18 50 0M330 226c14-14 28-14 40 0"/>
+    <path d="M1080 140c16-16 32-16 44 0"/>
+  </g>
+</svg>

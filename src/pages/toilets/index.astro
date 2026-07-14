@@ -1,0 +1,90 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHeader from "../../components/common/PageHeader.astro";
+import NavigateButtons from "../../components/common/NavigateButtons.astro";
+import toiletsData from "../../data/toilets.json";
+
+function featureList(toilet: (typeof toiletsData.items)[number]) {
+  const features: { label: string; available: boolean }[] = [
+    { label: "無障礙廁位", available: toilet.accessible },
+    { label: "尿布台", available: toilet.babyChanging },
+    { label: "夜間照明", available: toilet.nightLighting },
+  ];
+  return features;
+}
+---
+
+<BaseLayout
+  title="西螺大橋公廁在哪裡？廁所位置與設施"
+  description="西螺大橋周邊公廁位置整理：南端廣場、蝴蝶公園與老街周邊，含無障礙廁位、夜間照明、步行時間與導航連結。"
+  path="/toilets/"
+>
+  <PageHeader
+    title="公廁位置"
+    intro="距離大橋入口最近的是南端廣場公廁（步行約 1 分鐘）。夜間部分公廁可能提早關閉，可利用延平路便利商店作為備援選項。"
+    crumbs={[{ href: "/toilets/", label: "公廁位置" }]}
+  />
+
+  <div class="max-w-4xl mx-auto px-4 mt-8">
+    <ul class="space-y-5">
+      {
+        toiletsData.items.map((toilet) => (
+          <li class="bg-white border border-ink/10 rounded-xl p-6">
+            <h2 class="text-lg font-bold text-ink">{toilet.name}</h2>
+
+            <div class="flex flex-wrap gap-x-5 gap-y-1.5 mt-3 text-sm text-ink/70">
+              <span>開放時間：{toilet.openingHours}</span>
+              <span>步行約 {toilet.walkingMinutes} 分鐘</span>
+            </div>
+
+            <ul class="flex flex-wrap gap-2 mt-3">
+              {featureList(toilet).map((feature) => (
+                <li
+                  class:list={[
+                    "text-xs rounded-full px-2.5 py-1 font-medium",
+                    feature.available
+                      ? "bg-field/10 text-field-dark"
+                      : "bg-ink/5 text-ink/50 line-through",
+                  ]}
+                >
+                  {feature.label}
+                </li>
+              ))}
+              <li class="text-xs rounded-full px-2.5 py-1 font-medium bg-ink/5 text-ink/60">
+                衛生紙：
+                {toilet.toiletPaper === "yes"
+                  ? "有"
+                  : toilet.toiletPaper === "no"
+                    ? "無，請自備"
+                    : "建議自備"}
+              </li>
+            </ul>
+
+            <p class="mt-3 text-sm text-ink/70 leading-relaxed">
+              {toilet.routeNotes}
+            </p>
+
+            <div class="mt-4">
+              <NavigateButtons
+                latitude={toilet.latitude}
+                longitude={toilet.longitude}
+                name={toilet.name}
+                travelMode="walking"
+                compact
+              />
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+
+    <section class="mt-10 bg-cream-dark rounded-xl p-6 text-sm text-ink/70 leading-relaxed">
+      <h2 class="font-bold text-ink mb-2">如廁小提醒</h2>
+      <ul class="list-disc pl-5 space-y-1.5">
+        <li>橋上全程約 1.9 公里沒有廁所，上橋前建議先在南端廣場使用。</li>
+        <li>帶幼童出遊建議自備濕紙巾與備用衣物。</li>
+        <li>公廁實際開放狀況可能因清潔或維修調整，以現場為準。</li>
+      </ul>
+    </section>
+  </div>
+</BaseLayout>

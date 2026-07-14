@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="插畫：1953年通車時期的西螺大橋復古色調意象">
+  <defs>
+    <linearGradient id="hb-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e3d3ae"/>
+      <stop offset="1" stop-color="#d3bd90"/>
+    </linearGradient>
+    <g id="hb-panel" stroke="#8a5a3b" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 190v90M0 190l38 90 38-90"/>
+    </g>
+  </defs>
+  <rect width="800" height="500" fill="url(#hb-sky)"/>
+  <circle cx="650" cy="100" r="44" fill="#efd9a0"/>
+  <!-- 復古色大橋 -->
+  <use href="#hb-panel" x="10"/><use href="#hb-panel" x="86"/><use href="#hb-panel" x="162"/>
+  <use href="#hb-panel" x="238"/><use href="#hb-panel" x="314"/><use href="#hb-panel" x="390"/>
+  <use href="#hb-panel" x="466"/><use href="#hb-panel" x="542"/><use href="#hb-panel" x="618"/>
+  <use href="#hb-panel" x="694"/>
+  <path d="M0 190h800M0 280h800M0 294h800" stroke="#8a5a3b" stroke-width="9" stroke-linecap="round" fill="none"/>
+  <rect x="130" y="294" width="18" height="86" fill="#a08252"/>
+  <rect x="400" y="294" width="18" height="86" fill="#a08252"/>
+  <rect x="670" y="294" width="18" height="86" fill="#a08252"/>
+  <!-- 河面 -->
+  <rect x="0" y="380" width="800" height="120" fill="#b09a6e"/>
+  <g stroke="#e3d3ae" stroke-width="4" stroke-linecap="round" opacity="0.6">
+    <path d="M100 420h120M320 445h140M560 415h130M200 470h150M480 475h120"/>
+  </g>
+  <!-- 復古三輪車與人 -->
+  <g stroke="#5d4632" stroke-width="5" fill="none" stroke-linecap="round">
+    <circle cx="250" cy="268" r="12"/>
+    <circle cx="292" cy="268" r="12"/>
+    <path d="M250 268l14-30h20l8 30M264 238h24"/>
+  </g>
+  <g fill="#5d4632">
+    <circle cx="330" cy="238" r="7"/>
+    <path d="M326 246h8l4 26h-16Z"/>
+  </g>
+  <!-- 紙質紋理感邊框 -->
+  <rect x="8" y="8" width="784" height="484" fill="none" stroke="#8a5a3b" stroke-width="4" opacity="0.35"/>
+</svg>

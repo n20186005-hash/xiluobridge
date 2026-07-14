@@ -1,0 +1,56 @@
+---
+import { googleDirections, appleDirections, type TravelMode } from "../../lib/navigation";
+
+interface Props {
+  latitude: number;
+  longitude: number;
+  name: string;
+  compact?: boolean;
+  googlePlaceId?: string;
+  applePlaceId?: string;
+  travelMode?: TravelMode;
+}
+
+const {
+  latitude,
+  longitude,
+  name,
+  compact = false,
+  googlePlaceId,
+  applePlaceId,
+  travelMode = "walking",
+} = Astro.props;
+
+const navigationOptions = {
+  name,
+  googlePlaceId,
+  applePlaceId,
+  travelMode,
+};
+---
+
+<div class="flex flex-wrap gap-2">
+  <a
+    href={googleDirections(latitude, longitude, navigationOptions)}
+    target="_blank"
+    rel="noopener"
+    class:list={[
+      "inline-flex items-center justify-center gap-1 rounded-lg font-medium min-h-11",
+      compact ? "px-3 py-2 text-sm" : "px-4 py-2.5",
+      "bg-river text-white hover:bg-river-dark",
+    ]}
+  >
+    Google Maps 導航<span class="sr-only">到{name}</span>
+  </a>
+  <a
+    href={appleDirections(latitude, longitude, navigationOptions)}
+    target="_blank"
+    rel="noopener"
+    class:list={[
+      "inline-flex items-center justify-center gap-1 rounded-lg font-medium min-h-11 border border-river text-river-dark hover:bg-river/10",
+      compact ? "px-3 py-2 text-sm" : "px-4 py-2.5",
+    ]}
+  >
+    Apple 地圖<span class="sr-only">導航到{name}</span>
+  </a>
+</div>

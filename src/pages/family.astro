@@ -1,0 +1,86 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/common/PageHeader.astro";
+import facilities from "../data/facilities.json";
+
+const familyFacilities = facilities.items.filter((item) =>
+  ["family", "accessible", "rest"].includes(item.category),
+);
+---
+
+<BaseLayout
+  title="西螺大橋親子攻略：遊具、玩水、公廁與遮蔭"
+  description="帶小孩去西螺大橋怎麼玩？蝴蝶公園遊具、大草坪、夏季親水設施、嬰兒車動線、遮蔭休息區與公廁位置一次整理。"
+  path="/family/"
+>
+  <PageHeader
+    title="親子遊玩"
+    intro="大橋南端的蝴蝶公園是親子活動主場：大草坪、遊具，夏季視情況開放親水設施。行程安排 2 小時剛剛好，接著到老街吃小吃。"
+    crumbs={[{ href: "/family/", label: "親子遊玩" }]}
+  />
+
+  <div class="max-w-4xl mx-auto px-4 mt-8">
+    <img
+      src="/images/nearby-butterfly.svg"
+      alt="蝴蝶公園插畫：大草坪、蝴蝶與紅色溜滑梯遊具"
+      width="800"
+      height="500"
+      class="w-full h-auto rounded-xl border border-ink/10"
+    />
+
+    <section class="mt-8">
+      <h2 class="text-xl font-bold text-ink">親子設施</h2>
+      <ul class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+        {
+          familyFacilities.map((facility) => (
+            <li class="bg-white border border-ink/10 rounded-xl p-5">
+              <h3 class="font-bold text-ink">{facility.name}</h3>
+              <p class="text-sm text-ink/70 mt-1.5 leading-relaxed">
+                {facility.description}
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="mt-10">
+      <h2 class="text-xl font-bold text-ink">帶小孩的實戰建議</h2>
+      <div class="mt-4 space-y-4">
+        <div class="bg-white border border-ink/10 rounded-xl p-5">
+          <h3 class="font-bold text-ink">推嬰兒車</h3>
+          <p class="text-sm text-ink/70 mt-1.5 leading-relaxed">
+            南端入口有坡道，橋面與廣場皆為平整路面，嬰兒車全程可推。橋上有機車通行，建議靠橋側行進、不要放手讓孩子奔跑。
+          </p>
+        </div>
+        <div class="bg-white border border-ink/10 rounded-xl p-5">
+          <h3 class="font-bold text-ink">夏季玩水</h3>
+          <p class="text-sm text-ink/70 mt-1.5 leading-relaxed">
+            親水設施視天候與水質開放，實際使用請以現場公告為準。請自備替換衣物、毛巾與防曬用品；草坪遮蔭有限，中午時段建議在涼亭休息。
+          </p>
+        </div>
+        <div class="bg-white border border-ink/10 rounded-xl p-5">
+          <h3 class="font-bold text-ink">公廁與補給</h3>
+          <p class="text-sm text-ink/70 mt-1.5 leading-relaxed">
+            廣場旁與蝴蝶公園內都有公廁（詳見<a href="/toilets/" class="underline text-river-dark">公廁位置</a>）。如需尿布台，建議先自備野餐墊作為替代。飲水與零食可在延平路便利商店補給，步行約 10 分鐘。
+          </p>
+        </div>
+        <div class="bg-white border border-ink/10 rounded-xl p-5">
+          <h3 class="font-bold text-ink">長輩同行</h3>
+          <p class="text-sm text-ink/70 mt-1.5 leading-relaxed">
+            全區平面無爬坡，涼亭與座椅充足。若長輩不便久走，建議直接停南端廣場停車場，在廣場與橋頭活動即可，不必走完全橋。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-10 bg-cream-dark rounded-xl p-6 text-sm text-ink/70 leading-relaxed">
+      <h2 class="font-bold text-ink mb-2">安全提醒</h2>
+      <ul class="list-disc pl-5 space-y-1.5">
+        <li>草坪區無圍欄，鄰近堤防與道路，請留意幼童動向。</li>
+        <li>禁止進入濁水溪河床戲水，河水深淺不一且水流湍急。</li>
+        <li>夏季紫外線強，建議上午 10 點前或下午 4 點後活動。</li>
+      </ul>
+    </section>
+  </div>
+</BaseLayout>

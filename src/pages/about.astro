@@ -1,0 +1,45 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/common/PageHeader.astro";
+---
+
+<BaseLayout
+  title="關於本站｜西螺大橋玩樂指南"
+  description="認識西螺大橋玩樂指南的內容方向、自動天氣、資料使用原則與圖片授權。"
+  path="/about/"
+>
+  <PageHeader
+    title="關於本站"
+    intro="認識西螺大橋玩樂指南（Xiluo Bridge Guide）的內容方向、自動天氣與資料使用原則。"
+    crumbs={[{ href: "/about/", label: "關於本站" }]}
+  />
+
+  <div class="max-w-3xl mx-auto px-4 mt-8 space-y-6">
+    <section class="bg-white border border-ink/10 rounded-xl p-6">
+      <h2 class="font-bold text-ink text-lg">我們在做什麼</h2>
+      <p class="mt-3 text-sm text-ink/70 leading-relaxed">
+        我們整理停車、公廁、地圖、親子設施、拍照位置與周邊行程，讓遊客能快速規劃西螺大橋之旅，再慢慢認識大橋與西螺的故事。
+      </p>
+    </section>
+
+    <section class="bg-white border border-ink/10 rounded-xl p-6">
+      <h2 class="font-bold text-ink text-lg">資料使用原則</h2>
+      <ul class="mt-3 text-sm text-ink/70 leading-relaxed list-disc pl-5 space-y-1.5">
+        <li>本站不提供即時開放、封閉、施工或設施狀態。</li>
+        <li>天氣由外部預報服務自動取得，頁面會顯示該次資料時間。</li>
+        <li>停車、設施與活動安排可能變動，實際情況以現場與主管機關公告為準。</li>
+        <li>天氣預報僅供行程規劃，不代表橋梁或河堤開放狀態。</li>
+      </ul>
+    </section>
+
+    <section class="bg-white border border-ink/10 rounded-xl p-6">
+      <h2 class="font-bold text-ink text-lg">圖片與授權</h2>
+      <p class="mt-3 text-sm text-ink/70 leading-relaxed">
+        本站目前使用的景點與構圖示意圖，皆為本站自行繪製的插畫，並非實景照片，也不轉載未經授權的部落客或地圖使用者照片。實地拍攝的照片上線後，會標示拍攝位置。內嵌地圖由
+        <a href="https://maps.google.com/" class="underline" rel="noopener">Google Maps</a>
+        提供，正式景點優先使用 Place ID，自訂入口與拍攝站位使用本站整理的座標。
+      </p>
+    </section>
+
+  </div>
+</BaseLayout>

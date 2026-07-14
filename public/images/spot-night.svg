@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="插畫：夜間點燈的西螺大橋，深藍夜空與燈光倒影">
+  <defs>
+    <linearGradient id="sn-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#101c2e"/>
+      <stop offset="1" stop-color="#23405c"/>
+    </linearGradient>
+    <g id="sn-panel" stroke="#d9463f" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 210v76M0 210l35 76 35-76"/>
+    </g>
+  </defs>
+  <rect width="800" height="500" fill="url(#sn-sky)"/>
+  <!-- 星星與月亮 -->
+  <g fill="#f7f2e8">
+    <circle cx="90" cy="70" r="3"/><circle cx="210" cy="120" r="2"/>
+    <circle cx="330" cy="60" r="2.5"/><circle cx="470" cy="100" r="2"/>
+    <circle cx="600" cy="55" r="3"/><circle cx="720" cy="130" r="2"/>
+    <circle cx="530" cy="150" r="1.8"/><circle cx="160" cy="160" r="1.8"/>
+  </g>
+  <path d="M660 60a34 34 0 1 0 30 50 28 28 0 0 1-30-50Z" fill="#f3c15f"/>
+  <!-- 點燈的橋 -->
+  <use href="#sn-panel" x="15"/><use href="#sn-panel" x="85"/><use href="#sn-panel" x="155"/>
+  <use href="#sn-panel" x="225"/><use href="#sn-panel" x="295"/><use href="#sn-panel" x="365"/>
+  <use href="#sn-panel" x="435"/><use href="#sn-panel" x="505"/><use href="#sn-panel" x="575"/>
+  <use href="#sn-panel" x="645"/><use href="#sn-panel" x="715"/>
+  <path d="M0 210h800M0 286h800" stroke="#d9463f" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <!-- 桁架頂端燈點 -->
+  <g fill="#ffd873">
+    <circle cx="15" cy="210" r="5"/><circle cx="85" cy="210" r="5"/><circle cx="155" cy="210" r="5"/>
+    <circle cx="225" cy="210" r="5"/><circle cx="295" cy="210" r="5"/><circle cx="365" cy="210" r="5"/>
+    <circle cx="435" cy="210" r="5"/><circle cx="505" cy="210" r="5"/><circle cx="575" cy="210" r="5"/>
+    <circle cx="645" cy="210" r="5"/><circle cx="715" cy="210" r="5"/><circle cx="785" cy="210" r="5"/>
+  </g>
+  <rect x="140" y="292" width="16" height="70" fill="#1a2c42"/>
+  <rect x="430" y="292" width="16" height="70" fill="#1a2c42"/>
+  <rect x="690" y="292" width="16" height="70" fill="#1a2c42"/>
+  <!-- 水面倒影 -->
+  <rect x="0" y="362" width="800" height="138" fill="#152a40"/>
+  <g stroke="#ffd873" stroke-width="3" stroke-linecap="round" opacity="0.6">
+    <path d="M80 390h30M150 415h40M300 395h30M430 420h40M570 390h30M700 415h40M240 450h30M500 455h40M650 470h30"/>
+  </g>
+  <g stroke="#d9463f" stroke-width="3" stroke-linecap="round" opacity="0.5">
+    <path d="M110 440h50M380 445h50M600 435h50"/>
+  </g>
+</svg>

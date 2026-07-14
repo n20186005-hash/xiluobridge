@@ -1,0 +1,87 @@
+{
+  "items": [
+    {
+      "id": "nearby-yanping",
+      "name": "西螺延平老街",
+      "latitude": 23.8009,
+      "longitude": 120.462,
+      "image": "/images/nearby-street.svg",
+      "walkingMinutes": 10,
+      "distanceMeters": 750,
+      "stayMinutes": "40–90 分鐘",
+      "description": "保存完整的 1930 年代街屋立面，巴洛克與現代主義混合風格，沿路有醬油老店、咖啡館與小吃。",
+      "tips": "建議從大橋沿延平路往南逛，邊走邊吃。",
+      "sourceType": "editorial"
+    },
+    {
+      "id": "nearby-fuxing",
+      "name": "福興宮（太平媽）",
+      "latitude": 23.7997,
+      "longitude": 120.4634,
+      "googlePlaceId": "ChIJkzhtRj60bjQRioVRZXyC5WM",
+      "image": "/images/nearby-temple.svg",
+      "walkingMinutes": 13,
+      "distanceMeters": 950,
+      "stayMinutes": "20–40 分鐘",
+      "description": "三百年歷史的媽祖廟，是西螺的信仰中心，也是雲林六房媽與螺陽迎太平媽文化的重要場域。",
+      "tips": "廟前延平路口有多家在地小吃。",
+      "sourceType": "editorial"
+    },
+    {
+      "id": "nearby-market",
+      "name": "西螺東市場",
+      "latitude": 23.8012,
+      "longitude": 120.4626,
+      "googlePlaceId": "ChIJRdDTPD-0bjQRYkKvUdvYj-w",
+      "image": "/images/nearby-market.svg",
+      "walkingMinutes": 9,
+      "distanceMeters": 700,
+      "stayMinutes": "30–60 分鐘",
+      "description": "老市場活化後進駐文創小店與小吃攤位，假日常有市集與表演，是老街散步的中繼站。",
+      "tips": "部分店家平日公休，假日前往選擇較多。",
+      "sourceType": "editorial"
+    },
+    {
+      "id": "nearby-soy",
+      "name": "醬油觀光工廠（丸莊醬油）",
+      "latitude": 23.801,
+      "longitude": 120.4622,
+      "googlePlaceId": "ChIJ6fb3OT-0bjQRfbBkx9pU-8M",
+      "image": "/images/nearby-soy.svg",
+      "walkingMinutes": 10,
+      "distanceMeters": 750,
+      "stayMinutes": "30–60 分鐘",
+      "description": "西螺以黑豆醬油聞名，老街上的百年醬油品牌設有展示空間，可了解古法釀造並選購伴手禮。",
+      "tips": "開放時間請以店家公告為準。",
+      "sourceType": "editorial"
+    },
+    {
+      "id": "nearby-zhenwen",
+      "name": "振文書院",
+      "latitude": 23.7946,
+      "longitude": 120.4665,
+      "googlePlaceId": "ChIJzUP3oDy0bjQRpK-MAS3uJ8I",
+      "image": "/images/nearby-academy.svg",
+      "walkingMinutes": 20,
+      "distanceMeters": 1600,
+      "stayMinutes": "20–30 分鐘",
+      "description": "建於清嘉慶年間的縣定古蹟，是雲林縣保存最完整的書院建築，供奉文昌帝君。",
+      "tips": "距離較遠，建議騎車或開車前往。",
+      "sourceType": "editorial"
+    },
+    {
+      "id": "nearby-butterfly",
+      "name": "西螺大橋蝴蝶生態休憩園區",
+      "latitude": 23.804,
+      "longitude": 120.461,
+      "googlePlaceId": "ChIJg8koE8K1bjQRZpRAZWG0EDc",
+      "image": "/images/nearby-butterfly.svg",
+      "walkingMinutes": 5,
+      "distanceMeters": 350,
+      "stayMinutes": "30–90 分鐘",
+      "description": "大橋南端旁的綠地園區，有大草坪、遊具與季節花海，是帶小孩放電的好地方。",
+      "tips": "夏季請備防曬，草坪遮蔭有限。",
+      "sourceType": "editorial"
+    }
+  ]
+}

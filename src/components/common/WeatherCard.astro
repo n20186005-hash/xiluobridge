@@ -1,0 +1,211 @@
+<section
+  class="max-w-6xl mx-auto px-4 mt-12"
+  aria-labelledby="weather-title"
+  data-weather-card
+  aria-busy="true"
+>
+  <div class="flex items-end justify-between gap-4 flex-wrap">
+    <div>
+      <h2 id="weather-title" class="text-2xl font-bold text-ink">西螺大橋天氣</h2>
+      <p class="text-sm text-ink/60 mt-1">自動取得大橋周邊目前天氣與三日預報。</p>
+    </div>
+    <p class="text-xs text-ink/50" data-weather-updated>正在取得最新天氣……</p>
+  </div>
+
+  <div class="mt-5 bg-white border border-ink/10 rounded-xl shadow-sm overflow-hidden">
+    <div class="p-6 md:p-8" data-weather-loading>
+      <p class="text-sm text-ink/60">天氣資料載入中……</p>
+    </div>
+
+    <div class="hidden" data-weather-content>
+      <div class="p-6 md:p-8 grid lg:grid-cols-[1.1fr_1.9fr] gap-7 items-center">
+        <div class="flex items-center gap-5">
+          <span class="text-5xl md:text-6xl" aria-hidden="true" data-weather-icon>🌤️</span>
+          <div>
+            <div class="flex items-baseline gap-2">
+              <strong class="text-4xl md:text-5xl text-ink" data-weather-temperature>--°</strong>
+              <span class="text-sm text-ink/60" data-weather-condition>--</span>
+            </div>
+            <p class="text-sm text-ink/60 mt-1">
+              體感 <span data-weather-apparent>--°</span>
+            </p>
+          </div>
+        </div>
+
+        <dl class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm">
+          <div class="bg-cream rounded-lg p-3">
+            <dt class="text-xs text-ink/60">今日高／低</dt>
+            <dd class="font-bold text-ink mt-1" data-weather-range>--°／--°</dd>
+          </div>
+          <div class="bg-cream rounded-lg p-3">
+            <dt class="text-xs text-ink/60">最高降雨機率</dt>
+            <dd class="font-bold text-ink mt-1" data-weather-rain>--%</dd>
+          </div>
+          <div class="bg-cream rounded-lg p-3">
+            <dt class="text-xs text-ink/60">目前風速</dt>
+            <dd class="font-bold text-ink mt-1" data-weather-wind>-- km/h</dd>
+          </div>
+          <div class="bg-cream rounded-lg p-3">
+            <dt class="text-xs text-ink/60">今日最大陣風</dt>
+            <dd class="font-bold text-ink mt-1" data-weather-gust>-- km/h</dd>
+          </div>
+        </dl>
+      </div>
+
+      <ul class="grid grid-cols-1 sm:grid-cols-3 border-t border-ink/10" data-weather-days></ul>
+
+      <div class="border-t border-ink/10 px-6 py-4 text-xs text-ink/60 flex flex-wrap justify-between gap-2">
+        <p>天氣預報不代表橋梁、河堤或設施開放狀態，現場仍以主管機關標示為準。</p>
+        <p>
+          資料來源：<a
+            href="https://open-meteo.com/"
+            target="_blank"
+            rel="noopener"
+            class="underline hover:text-ink"
+            data-weather-source>Open-Meteo</a
+          >
+        </p>
+      </div>
+    </div>
+
+    <div class="hidden p-6 md:p-8" data-weather-error>
+      <p class="font-bold text-ink">暫時無法取得天氣資料</p>
+      <p class="text-sm text-ink/60 mt-1">
+        請稍後再試，或直接查看<a
+          href="https://www.cwa.gov.tw/"
+          target="_blank"
+          rel="noopener"
+          class="underline text-river-dark">中央氣象署</a
+        >。
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  interface WeatherDay {
+    label: string;
+    icon: string;
+    condition: string;
+    maxTemperature: number;
+    minTemperature: number;
+    precipitationProbability: number;
+  }
+
+  interface WeatherResponse {
+    updatedAt: string;
+    current: {
+      icon: string;
+      condition: string;
+      temperature: number;
+      apparentTemperature: number;
+      windSpeed: number;
+    };
+    today: {
+      maxTemperature: number;
+      minTemperature: number;
+      precipitationProbability: number;
+      maxWindGust: number;
+    };
+    daily: WeatherDay[];
+    source: {
+      name: string;
+      url: string;
+    };
+  }
+
+  const card = document.querySelector("[data-weather-card]");
+
+  if (card instanceof HTMLElement) {
+    const loading = card.querySelector("[data-weather-loading]");
+    const content = card.querySelector("[data-weather-content]");
+    const error = card.querySelector("[data-weather-error]");
+
+    const setText = (selector: string, value: string) => {
+      const element = card.querySelector(selector);
+      if (element) element.textContent = value;
+    };
+
+    fetch("/api/weather", { headers: { Accept: "application/json" } })
+      .then((response) => {
+        if (!response.ok) throw new Error("Weather request failed");
+        return response.json();
+      })
+      .then((weather: WeatherResponse) => {
+        setText("[data-weather-icon]", weather.current.icon);
+        setText("[data-weather-temperature]", `${Math.round(weather.current.temperature)}°`);
+        setText("[data-weather-condition]", weather.current.condition);
+        setText("[data-weather-apparent]", `${Math.round(weather.current.apparentTemperature)}°`);
+        setText(
+          "[data-weather-range]",
+          `${Math.round(weather.today.maxTemperature)}°／${Math.round(weather.today.minTemperature)}°`,
+        );
+        setText("[data-weather-rain]", `${weather.today.precipitationProbability}%`);
+        setText("[data-weather-wind]", `${Math.round(weather.current.windSpeed)} km/h`);
+        setText("[data-weather-gust]", `${Math.round(weather.today.maxWindGust)} km/h`);
+
+        const updated = new Date(weather.updatedAt);
+        setText(
+          "[data-weather-updated]",
+          `自動更新：${new Intl.DateTimeFormat("zh-TW", {
+            month: "numeric",
+            day: "numeric",
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: false,
+          }).format(updated)}`,
+        );
+
+        const source = card.querySelector("[data-weather-source]");
+        if (source instanceof HTMLAnchorElement) {
+          source.textContent = weather.source.name;
+          source.href = weather.source.url;
+        }
+
+        const days = card.querySelector("[data-weather-days]");
+        if (days instanceof HTMLUListElement) {
+          days.replaceChildren(
+            ...weather.daily.map((day) => {
+              const item = document.createElement("li");
+              item.className =
+                "px-6 py-4 flex items-center justify-between gap-4 border-b last:border-b-0 sm:border-b-0 sm:border-r sm:last:border-r-0 border-ink/10";
+
+              const heading = document.createElement("div");
+              const label = document.createElement("p");
+              label.className = "font-bold text-ink";
+              label.textContent = day.label;
+              const condition = document.createElement("p");
+              condition.className = "text-xs text-ink/60 mt-0.5";
+              condition.textContent = `${day.icon} ${day.condition}`;
+              heading.append(label, condition);
+
+              const values = document.createElement("div");
+              values.className = "text-right";
+              const temperature = document.createElement("p");
+              temperature.className = "font-bold text-ink";
+              temperature.textContent = `${Math.round(day.maxTemperature)}°／${Math.round(day.minTemperature)}°`;
+              const rain = document.createElement("p");
+              rain.className = "text-xs text-river-dark mt-0.5";
+              rain.textContent = `降雨 ${day.precipitationProbability}%`;
+              values.append(temperature, rain);
+
+              item.append(heading, values);
+              return item;
+            }),
+          );
+        }
+
+        loading?.classList.add("hidden");
+        error?.classList.add("hidden");
+        content?.classList.remove("hidden");
+        card.setAttribute("aria-busy", "false");
+      })
+      .catch(() => {
+        loading?.classList.add("hidden");
+        content?.classList.add("hidden");
+        error?.classList.remove("hidden");
+        setText("[data-weather-updated]", "天氣資料暫時無法取得");
+        card.setAttribute("aria-busy", "false");
+      });
+  }
+</script>

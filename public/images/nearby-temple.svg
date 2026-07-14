@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="插畫：福興宮媽祖廟，翹脊屋頂與紅柱">
+  <rect width="800" height="500" fill="#f2e8d0"/>
+  <circle cx="130" cy="90" r="42" fill="#f3c15f" opacity="0.8"/>
+  <!-- 上層屋頂（燕尾脊） -->
+  <path d="M400 60 260 150c-30 20-58 16-80 4 30 34 74 44 120 32h200c46 12 90 2 120-32-22 12-50 16-80-4Z" fill="#c94c2f"/>
+  <path d="M310 150h180l-90-70Z" fill="#a53c25"/>
+  <!-- 上層牆 -->
+  <rect x="310" y="176" width="180" height="60" fill="#e8d9b8"/>
+  <rect x="352" y="188" width="96" height="36" rx="6" fill="#8a5a3b"/>
+  <!-- 下層屋頂 -->
+  <path d="M400 210 190 268c-34 18-66 12-88-2 30 36 84 48 136 36h324c52 12 106 0 136-36-22 14-54 20-88 2Z" fill="#c94c2f"/>
+  <!-- 主體 -->
+  <rect x="200" y="302" width="400" height="148" fill="#e8d9b8"/>
+  <rect x="220" y="302" width="24" height="148" fill="#c93632"/>
+  <rect x="556" y="302" width="24" height="148" fill="#c93632"/>
+  <rect x="330" y="302" width="20" height="148" fill="#c93632"/>
+  <rect x="450" y="302" width="20" height="148" fill="#c93632"/>
+  <!-- 門 -->
+  <rect x="370" y="340" width="60" height="110" fill="#8a5a3b"/>
+  <rect x="262" y="340" width="50" height="80" rx="8" fill="#7d9db0"/>
+  <rect x="488" y="340" width="50" height="80" rx="8" fill="#7d9db0"/>
+  <!-- 匾額 -->
+  <rect x="360" y="256" width="80" height="34" rx="4" fill="#c93632"/>
+  <rect x="368" y="262" width="64" height="22" rx="3" fill="#f3c15f" opacity="0.9"/>
+  <!-- 石獅與台階 -->
+  <rect x="180" y="450" width="440" height="20" fill="#c0b295"/>
+  <rect x="160" y="470" width="480" height="30" fill="#a09884"/>
+  <!-- 香爐 -->
+  <path d="M382 462h36v14a18 8 0 0 1-36 0Z" fill="#8a6b4d"/>
+  <path d="M388 452c0-8 6-8 6 0M400 448c0-10 6-10 6 0M412 452c0-8 6-8 6 0" stroke="#a09884" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg>

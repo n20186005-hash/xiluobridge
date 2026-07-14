@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="插畫：西螺東市場與市集攤位">
+  <rect width="800" height="500" fill="#f2e8d0"/>
+  <circle cx="700" cy="90" r="38" fill="#f3c15f" opacity="0.8"/>
+  <!-- 市場主建築 -->
+  <path d="M120 220 400 110l280 110v40H120Z" fill="#b98d68"/>
+  <rect x="140" y="260" width="520" height="180" fill="#d8c3a0"/>
+  <rect x="352" y="180" width="96" height="50" rx="8" fill="#f2e8d0"/>
+  <text x="400" y="216" text-anchor="middle" font-size="28" font-family="system-ui, 'PingFang TC', sans-serif" fill="#6e5540">東市場</text>
+  <rect x="180" y="300" width="80" height="90" rx="8" fill="#7d9db0"/>
+  <rect x="540" y="300" width="80" height="90" rx="8" fill="#7d9db0"/>
+  <rect x="350" y="300" width="100" height="140" fill="#6e5540"/>
+  <!-- 遮陽棚攤位 -->
+  <g>
+    <path d="M60 360h180l-20 40H80Z" fill="#c93632"/>
+    <path d="M60 360h180l-20 40H80Z" fill="none"/>
+    <rect x="90" y="400" width="120" height="60" fill="#e8d9b8"/>
+    <rect x="100" y="416" width="100" height="26" fill="#c0a06a"/>
+  </g>
+  <g>
+    <path d="M560 360h180l-20 40h-140Z" fill="#557a4d"/>
+    <rect x="590" y="400" width="120" height="60" fill="#e8d9b8"/>
+    <circle cx="620" cy="430" r="10" fill="#e9a23b"/>
+    <circle cx="650" cy="430" r="10" fill="#c94c2f"/>
+    <circle cx="680" cy="430" r="10" fill="#8db06f"/>
+  </g>
+  <!-- 地面 -->
+  <rect x="0" y="460" width="800" height="40" fill="#a09884"/>
+  <!-- 旗幟 -->
+  <path d="M140 260v-70" stroke="#6e5540" stroke-width="5"/>
+  <path d="M140 190h60l-14 16 14 16h-60Z" fill="#e9a23b"/>
+</svg>

@@ -1,0 +1,44 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/common/PageHeader.astro";
+---
+
+<BaseLayout
+  title="隱私權政策｜西螺大橋玩樂指南"
+  description="西螺大橋玩樂指南的隱私權政策：本站為純靜態網站，不設帳號、不投放廣告追蹤，說明我們如何處理您的資料。"
+  path="/privacy/"
+>
+  <PageHeader
+    title="隱私權政策"
+    intro="本站尊重您的隱私。以下說明我們（不）蒐集哪些資料。"
+    crumbs={[{ href: "/privacy/", label: "隱私權政策" }]}
+  />
+
+  <div class="max-w-3xl mx-auto px-4 mt-8 space-y-6 text-sm text-ink/80 leading-relaxed">
+    <section class="bg-white border border-ink/10 rounded-xl p-6">
+      <h2 class="font-bold text-ink text-base">本站不做的事</h2>
+      <ul class="mt-3 list-disc pl-5 space-y-1.5">
+        <li>不提供會員註冊，不蒐集姓名、帳號或密碼。</li>
+        <li>不投放追蹤型廣告，不使用跨站行為追蹤 Cookie。</li>
+        <li>不主動要求您的地理位置權限。</li>
+      </ul>
+    </section>
+
+    <section class="bg-white border border-ink/10 rounded-xl p-6">
+      <h2 class="font-bold text-ink text-base">技術上會發生的事</h2>
+      <ul class="mt-3 list-disc pl-5 space-y-1.5">
+        <li>本站部署於 Cloudflare Pages，Cloudflare 可能為安全與效能目的記錄基本連線資訊（如 IP 位址），詳見 <a href="https://www.cloudflare.com/privacypolicy/" class="underline" rel="noopener">Cloudflare 隱私權政策</a>。</li>
+        <li>首頁天氣透過本站伺服器向 Open-Meteo 取得，瀏覽器不會直接將您的位置傳送給天氣服務；查詢位置固定為西螺大橋。</li>
+        <li>內嵌地圖由 Google Maps 提供。開啟地圖頁時，瀏覽器會向 Google 請求地圖內容；相關資料處理適用 <a href="https://policies.google.com/privacy" class="underline" rel="noopener">Google 隱私權政策</a>。</li>
+        <li>點選導航按鈕會開啟 Google Maps 或 Apple 地圖，後續資料處理適用各該服務的隱私權政策。</li>
+      </ul>
+    </section>
+
+    <section class="bg-white border border-ink/10 rounded-xl p-6">
+      <h2 class="font-bold text-ink text-base">政策變更</h2>
+      <p class="mt-3">
+        本政策如有變更，會直接更新本頁內容。
+      </p>
+    </section>
+  </div>
+</BaseLayout>

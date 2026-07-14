@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="插畫：蝴蝶公園的草坪、蝴蝶與遊具">
+  <defs>
+    <linearGradient id="nb-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d3e6ed"/>
+      <stop offset="1" stop-color="#f6eed6"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#nb-sky)"/>
+  <circle cx="110" cy="90" r="42" fill="#f3c15f" opacity="0.85"/>
+  <!-- 草坪 -->
+  <path d="M0 300c160-30 360-36 520-24s220 20 280 16v208H0Z" fill="#6d9861"/>
+  <path d="M0 380h800v120H0Z" fill="#557a4d"/>
+  <!-- 大蝴蝶 -->
+  <g>
+    <path d="M400 170c-40-60-120-56-120 6 0 50 66 66 120 24 54 42 120 26 120-24 0-62-80-66-120-6Z" fill="#e9a23b"/>
+    <path d="M400 176c-26-40-78-36-78 4 0 32 42 42 78 14 36 28 78 18 78-14 0-40-52-44-78-4Z" fill="#c94c2f"/>
+    <ellipse cx="400" cy="196" rx="8" ry="26" fill="#222b2d"/>
+    <path d="M394 172c-6-12-16-20-26-22M406 172c6-12 16-20 26-22" stroke="#222b2d" stroke-width="4" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- 小蝴蝶 -->
+  <g fill="#7d9db0">
+    <path d="M620 120c-12-16-30-14-30 2s18 18 30 6c12 12 30 10 30-6s-18-18-30-2Z"/>
+  </g>
+  <g fill="#e77fb3">
+    <path d="M180 200c-10-14-26-12-26 2s16 16 26 5c10 11 26 9 26-5s-16-16-26-2Z"/>
+  </g>
+  <!-- 溜滑梯 -->
+  <g>
+    <rect x="600" y="330" width="14" height="80" fill="#c93632"/>
+    <rect x="680" y="330" width="14" height="80" fill="#c93632"/>
+    <rect x="590" y="310" width="114" height="26" rx="10" fill="#e9a23b"/>
+    <path d="M700 330c40 30 60 60 64 80h-30c-8-24-28-50-52-64Z" fill="#7d9db0"/>
+    <path d="M604 410h90" stroke="#a52a27" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <!-- 花 -->
+  <g>
+    <circle cx="120" cy="430" r="10" fill="#e77fb3"/><circle cx="120" cy="430" r="4" fill="#f3c15f"/>
+    <circle cx="230" cy="460" r="10" fill="#e9a23b"/><circle cx="230" cy="460" r="4" fill="#c94c2f"/>
+    <circle cx="330" cy="435" r="10" fill="#e77fb3"/><circle cx="330" cy="435" r="4" fill="#f3c15f"/>
+    <circle cx="470" cy="465" r="10" fill="#e9a23b"/><circle cx="470" cy="465" r="4" fill="#c94c2f"/>
+  </g>
+</svg>

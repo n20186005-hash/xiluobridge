@@ -1,0 +1,83 @@
+---
+import site from "../../data/site.json";
+
+const columns = [
+  {
+    title: "出發前必看",
+    links: [
+      { href: "/parking/", label: "停車資訊" },
+      { href: "/toilets/", label: "公廁位置" },
+      { href: "/closure/", label: "管制與安全提醒" },
+      { href: "/transport/", label: "交通方式" },
+    ],
+  },
+  {
+    title: "玩樂攻略",
+    links: [
+      { href: "/map/", label: "完整地圖" },
+      { href: "/photo-spots/", label: "拍照景點" },
+      { href: "/family/", label: "親子遊玩" },
+      { href: "/events/", label: "活動資訊" },
+      { href: "/nearby/", label: "周邊景點" },
+      { href: "/itineraries/", label: "行程路線" },
+    ],
+  },
+  {
+    title: "認識西螺",
+    links: [
+      { href: "/history/", label: "西螺大橋歷史" },
+      { href: "/faq/", label: "常見問題" },
+      { href: "/about/", label: "關於本站" },
+      { href: "/privacy/", label: "隱私權政策" },
+    ],
+  },
+];
+---
+
+<footer class="bg-ink text-white/80">
+  <div class="max-w-6xl mx-auto px-4 py-12">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div>
+        <p class="font-bold text-white text-lg">西螺大橋玩樂指南</p>
+        <p class="text-sm mt-1">{site.tagline}</p>
+        <p class="text-sm mt-3 text-bridge font-medium">{site.slogan}</p>
+        <p
+          class="inline-block mt-4 text-xs border border-white/30 rounded px-2 py-1"
+        >
+          非官方旅遊資訊網站
+        </p>
+      </div>
+      {
+        columns.map((col) => (
+          <nav aria-label={col.title}>
+            <p class="font-bold text-white mb-3">{col.title}</p>
+            <ul class="space-y-1">
+              {col.links.map((link) => (
+                <li>
+                  <a
+                    href={link.href}
+                    class="inline-block py-1.5 text-sm hover:text-white hover:underline"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))
+      }
+    </div>
+    <div class="border-t border-white/20 mt-10 pt-6 text-xs leading-relaxed">
+      <p>{site.disclaimer}</p>
+      <p class="mt-2">
+        互動地圖由
+        <a
+          href="https://maps.google.com/"
+          class="underline hover:text-white"
+          rel="noopener">Google Maps</a
+        > 提供
+      </p>
+      <p class="mt-2">© 2026 西螺大橋玩樂指南 Xiluo Bridge Guide</p>
+    </div>
+  </div>
+</footer>

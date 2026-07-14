@@ -1,0 +1,74 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHeader from "../../components/common/PageHeader.astro";
+
+const itineraries = [
+  {
+    href: "/itineraries/one-hour/",
+    title: "1 小時快速走法",
+    duration: "約 1 小時",
+    suitable: "順路停留、時間有限",
+    description:
+      "停南端廣場，上橋走一小段拍經典構圖，再繞蝴蝶公園一圈。適合行程中順路造訪的旅客。",
+  },
+  {
+    href: "/itineraries/half-day/",
+    title: "西螺半日遊",
+    duration: "約 4 小時",
+    suitable: "第一次來西螺",
+    description:
+      "大橋 → 蝴蝶公園 → 延平老街 → 東市場 → 福興宮，全程步行完成，把西螺經典一次走完。",
+  },
+  {
+    href: "/itineraries/one-day/",
+    title: "親子一日遊",
+    duration: "約 6–7 小時",
+    suitable: "帶小孩、想慢慢玩",
+    description:
+      "上午蝴蝶公園放電、橋上散步，中午老街吃小吃，下午東市場與醬油老店，行程寬鬆有彈性。",
+  },
+];
+---
+
+<BaseLayout
+  title="西螺大橋行程路線：1 小時、半日遊與親子一日遊"
+  description="三條實測可行的西螺大橋玩法：1 小時快速走法、經典半日遊與親子一日遊，含時間軸與步行路線。"
+  path="/itineraries/"
+>
+  <PageHeader
+    title="行程路線"
+    intro="依照時間預算挑一條走。三條路線都以大橋南端廣場為起點，全程步行可完成。"
+    crumbs={[{ href: "/itineraries/", label: "行程路線" }]}
+  />
+
+  <div class="max-w-4xl mx-auto px-4 mt-8">
+    <ul class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      {
+        itineraries.map((itinerary) => (
+          <li>
+            <a
+              href={itinerary.href}
+              class="block bg-white border border-ink/10 rounded-xl p-6 h-full hover:border-bridge"
+            >
+              <h2 class="font-bold text-ink text-lg">{itinerary.title}</h2>
+              <div class="flex flex-wrap gap-2 mt-3 text-xs">
+                <span class="bg-bridge/10 text-bridge font-medium rounded-full px-2.5 py-1">
+                  {itinerary.duration}
+                </span>
+                <span class="bg-field/10 text-field-dark font-medium rounded-full px-2.5 py-1">
+                  {itinerary.suitable}
+                </span>
+              </div>
+              <p class="text-sm text-ink/70 mt-3 leading-relaxed">
+                {itinerary.description}
+              </p>
+              <span class="inline-block mt-4 text-sm text-river-dark font-medium">
+                查看時間軸 →
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</BaseLayout>

@@ -1,0 +1,76 @@
+{
+  "items": [
+    {
+      "id": "facility-playground",
+      "name": "蝴蝶公園遊具區",
+      "category": "family",
+      "latitude": 23.8039,
+      "longitude": 120.4612,
+      "description": "園區內設有兒童遊具，地面為草坪與軟鋪面，適合學齡前與國小孩童。",
+      "sourceType": "editorial"
+    },
+    {
+      "id": "facility-water",
+      "name": "親水設施",
+      "category": "family",
+      "latitude": 23.8042,
+      "longitude": 120.4606,
+      "description": "夏季視天候與水質開放，開放時段以現場公告為準；請自備替換衣物與毛巾。",
+      "sourceType": "editorial"
+    },
+    {
+      "id": "facility-shade",
+      "name": "廣場遮蔭休息區",
+      "category": "rest",
+      "latitude": 23.8045,
+      "longitude": 120.4595,
+      "description": "南端廣場設有涼亭與樹蔭座椅，夏季中午建議在此休息避暑。",
+      "sourceType": "editorial"
+    },
+    {
+      "id": "facility-ramp",
+      "name": "無障礙坡道（南端入口）",
+      "category": "accessible",
+      "latitude": 23.8047,
+      "longitude": 120.4593,
+      "description": "南端入口設有坡道，輪椅與嬰兒車可上橋；橋面為平整路面。",
+      "sourceType": "editorial"
+    },
+    {
+      "id": "facility-store",
+      "name": "延平路便利商店",
+      "category": "supply",
+      "latitude": 23.8005,
+      "longitude": 120.4618,
+      "description": "距大橋步行約 10 分鐘，可補給飲水、防曬用品與簡單食物。",
+      "sourceType": "editorial"
+    },
+    {
+      "id": "facility-bike",
+      "name": "自行車道銜接點",
+      "category": "sport",
+      "latitude": 23.8048,
+      "longitude": 120.459,
+      "description": "大橋開放自行車通行，可銜接濁水溪堤防自行車路線。",
+      "sourceType": "editorial"
+    },
+    {
+      "id": "facility-lawn",
+      "name": "蝴蝶公園大草坪",
+      "category": "family",
+      "latitude": 23.8041,
+      "longitude": 120.4609,
+      "description": "開闊草坪適合野餐、放風箏與親子活動，無圍欄，請留意幼童動向。",
+      "sourceType": "editorial"
+    },
+    {
+      "id": "facility-lighting",
+      "name": "夜間照明（廣場與橋面）",
+      "category": "rest",
+      "latitude": 23.8046,
+      "longitude": 120.4594,
+      "description": "廣場與橋面設有照明，入夜後仍可散步；橋下與堤防區照明較少，夜間請結伴。",
+      "sourceType": "editorial"
+    }
+  ]
+}

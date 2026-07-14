@@ -1,0 +1,82 @@
+{
+  "items": [
+    {
+      "id": "spot-front",
+      "name": "南端橋頭正面延伸構圖",
+      "latitude": 23.8047,
+      "longitude": 120.4594,
+      "image": "/images/spot-front.svg",
+      "description": "站在南端入口正中，紅色桁架一路延伸到對岸，是西螺大橋最經典的一張。",
+      "bestTime": "上午 8:00 前順光；下午背光可拍剪影",
+      "focalLength": "24–35mm 廣角",
+      "phoneFriendly": true,
+      "walkingMinutes": 1,
+      "sourceType": "editorial"
+    },
+    {
+      "id": "spot-truss",
+      "name": "橋上桁架隧道視角",
+      "latitude": 23.8055,
+      "longitude": 120.4592,
+      "image": "/images/spot-truss.svg",
+      "description": "走上橋面回望，一格一格的鋼桁架像紅色隧道，幾何感十足，人站在中線視覺最強烈。注意避讓機車與自行車。",
+      "bestTime": "全天可拍；清晨人車最少",
+      "focalLength": "50–85mm 中焦壓縮感更好",
+      "phoneFriendly": true,
+      "walkingMinutes": 5,
+      "sourceType": "editorial"
+    },
+    {
+      "id": "spot-under",
+      "name": "橋下鋼構幾何構圖",
+      "latitude": 23.8041,
+      "longitude": 120.4598,
+      "image": "/images/spot-under.svg",
+      "description": "從橋下仰拍，鋼樑與橋墩形成重複的幾何線條，適合黑白或高對比風格。",
+      "bestTime": "上午側光時立體感最佳",
+      "focalLength": "16–24mm 超廣角",
+      "phoneFriendly": true,
+      "walkingMinutes": 3,
+      "sourceType": "editorial"
+    },
+    {
+      "id": "spot-flowers",
+      "name": "蝴蝶公園草坪與花海搭紅橋",
+      "latitude": 23.804,
+      "longitude": 120.4609,
+      "image": "/images/spot-flowers.svg",
+      "description": "以草坪或季節花海為前景、紅橋為背景，是親子照與網美照的首選。花海為季節性景觀，通常出現在秋冬花季。",
+      "bestTime": "下午 3:00 後光線柔和",
+      "focalLength": "35–50mm",
+      "phoneFriendly": true,
+      "walkingMinutes": 5,
+      "sourceType": "editorial"
+    },
+    {
+      "id": "spot-sunset",
+      "name": "河堤夕陽側面剪影",
+      "latitude": 23.8036,
+      "longitude": 120.4571,
+      "image": "/images/spot-sunset.svg",
+      "description": "沿堤防往西走，可拍到夕陽落在濁水溪河面、大橋側面成剪影的畫面，是攝影愛好者的黃金時段機位。",
+      "bestTime": "日落前 30 分鐘（夏季約下午 6:30）",
+      "focalLength": "70–200mm 長焦",
+      "phoneFriendly": false,
+      "walkingMinutes": 12,
+      "sourceType": "editorial"
+    },
+    {
+      "id": "spot-night",
+      "name": "夜間點燈橋景",
+      "latitude": 23.8045,
+      "longitude": 120.4593,
+      "image": "/images/spot-night.svg",
+      "description": "入夜後大橋亮起燈光，紅色鋼架在夜色中輪廓分明。點燈時間與型式依主管機關安排，並非每晚保證相同。",
+      "bestTime": "天色未全黑的藍調時刻（日落後 20–40 分鐘）",
+      "focalLength": "24–50mm，建議腳架",
+      "phoneFriendly": true,
+      "walkingMinutes": 2,
+      "sourceType": "editorial"
+    }
+  ]
+}

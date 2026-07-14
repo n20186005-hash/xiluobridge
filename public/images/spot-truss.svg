@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="插畫：橋上桁架如紅色隧道層層排列">
+  <defs>
+    <linearGradient id="st-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7e9c6"/>
+      <stop offset="1" stop-color="#efe0be"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#st-sky)"/>
+  <path d="M60 500 380 175h40L740 500Z" fill="#8b8578"/>
+  <g stroke="#a52a27" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-width="18" d="M40 500V60h720v440M40 60 200 500M760 60 600 500"/>
+  </g>
+  <g stroke="#c93632" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-width="12" d="M180 470V130h440v340M180 130l110 340M620 130 510 470"/>
+    <path stroke-width="8" d="M280 420V180h240v240M280 180l70 240M520 180l-70 240"/>
+    <path stroke-width="5" d="M335 355v-125h130v125M335 230l40 125M465 230l-40 125"/>
+    <path stroke-width="3" d="M368 300v-45h64v45"/>
+  </g>
+  <path d="M392 500 399 190h2l7 310Z" fill="#f2e9d5"/>
+</svg>

@@ -1,0 +1,122 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/common/PageHeader.astro";
+
+const timeline = [
+  {
+    year: "1937",
+    title: "動工興建",
+    description:
+      "日治時期開始興建橋墩，因戰爭爆發、物資轉用而停工，一度只留下 32 座橋墩矗立在濁水溪上。",
+  },
+  {
+    year: "1952",
+    title: "復工完成",
+    description:
+      "戰後在美援支持下復工，以鋼桁架完成上部結構，同年 12 月完工，全長約 1,939 公尺。",
+  },
+  {
+    year: "1953",
+    title: "正式通車",
+    description:
+      "1 月 28 日正式通車，是當時僅次於美國舊金山金門大橋的世界第二長橋，被譽為「遠東第一大橋」，連接雲林西螺與彰化溪州，縱貫南北交通從此不再受濁水溪阻隔。",
+  },
+  {
+    year: "1950–70 年代",
+    title: "縱貫線大動脈",
+    description:
+      "作為台 1 線省道的一部分，汽車、糖鐵小火車與行人共用橋面，曾同時肩負公路與糖業鐵道運輸，也登上過新台幣與郵票圖案。",
+  },
+  {
+    year: "2000",
+    title: "功成身退",
+    description:
+      "中沙大橋、溪州大橋等新橋陸續分擔車流後，西螺大橋停止汽車通行，一度面臨拆除聲浪。",
+  },
+  {
+    year: "2004",
+    title: "登錄歷史建築",
+    description:
+      "雲林、彰化兩縣分別將大橋登錄為歷史建築，確立保存方向，橋體漆回鮮明的紅色。",
+  },
+  {
+    year: "現在",
+    title: "觀光大橋",
+    description:
+      "開放行人、自行車與機車通行，橋頭廣場與蝴蝶公園成為休憩空間，每年舉辦燈節與觀光文化節，是雲林最具代表性的地標之一。",
+  },
+];
+---
+
+<BaseLayout
+  title="西螺大橋歷史：從遠東第一大橋到觀光地標"
+  description="西螺大橋的故事：1937 年日治時期動工、1953 年以世界第二長橋之姿通車、2004 年登錄歷史建築，走過七十多年的紅色鋼桁架橋。"
+  path="/history/"
+>
+  <PageHeader
+    title="西螺大橋歷史"
+    intro="一座橋，跨過的不只是濁水溪。從日治時期的橋墩、美援時代的鋼桁架，到今天的觀光地標，西螺大橋走過七十多年。"
+    crumbs={[{ href: "/history/", label: "西螺大橋歷史" }]}
+  />
+
+  <div class="max-w-3xl mx-auto px-4 mt-8">
+    <img
+      src="/images/history-bridge.svg"
+      alt="復古色調插畫：1953年通車時期的西螺大橋，橋上有三輪車與行人"
+      width="800"
+      height="500"
+      class="w-full h-auto rounded-xl border border-ink/10"
+    />
+
+    <div class="mt-8 bg-white border border-ink/10 rounded-xl p-6">
+      <h2 class="font-bold text-ink">基本資料</h2>
+      <dl class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-4 text-sm">
+        <div class="bg-cream rounded-lg p-3">
+          <dt class="text-xs text-ink/60">全長</dt>
+          <dd class="font-bold text-ink mt-0.5">約 1,939 公尺</dd>
+        </div>
+        <div class="bg-cream rounded-lg p-3">
+          <dt class="text-xs text-ink/60">結構</dt>
+          <dd class="font-bold text-ink mt-0.5">華倫式鋼桁架</dd>
+        </div>
+        <div class="bg-cream rounded-lg p-3">
+          <dt class="text-xs text-ink/60">通車</dt>
+          <dd class="font-bold text-ink mt-0.5">1953年1月28日</dd>
+        </div>
+        <div class="bg-cream rounded-lg p-3">
+          <dt class="text-xs text-ink/60">跨越</dt>
+          <dd class="font-bold text-ink mt-0.5">濁水溪</dd>
+        </div>
+      </dl>
+    </div>
+
+    <ol class="mt-10 space-y-0 border-l-2 border-bridge/30 pl-6 relative">
+      {
+        timeline.map((item) => (
+          <li class="pb-8 relative">
+            <span
+              class="absolute -left-[31px] top-1 w-4 h-4 rounded-full bg-bridge border-4 border-cream"
+              aria-hidden="true"
+            />
+            <p class="text-sm font-bold text-bridge">{item.year}</p>
+            <h2 class="font-bold text-ink mt-1">{item.title}</h2>
+            <p class="text-sm text-ink/70 mt-1.5 leading-relaxed">
+              {item.description}
+            </p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <section class="bg-cream-dark rounded-xl p-6 text-sm text-ink/70 leading-relaxed">
+      <h2 class="font-bold text-ink mb-2">為什麼是紅色的？</h2>
+      <p>
+        大橋最初的塗裝並非現在的鮮紅色，歷經多次養護重漆後，紅色成為它最深入人心的形象——紅色鋼桁架配上綠色稻田與濁水溪，也是攝影者最愛的配色。想拍下這抹紅，請看<a
+          href="/photo-spots/"
+          class="underline text-river-dark">拍照景點</a
+        >。
+      </p>
+      <p class="mt-3 text-xs text-ink/60">本頁內容整理自公開歷史資料。</p>
+    </section>
+  </div>
+</BaseLayout>

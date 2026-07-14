@@ -1,0 +1,236 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import WeatherCard from "../components/common/WeatherCard.astro";
+import site from "../data/site.json";
+import photoSpots from "../data/photo-spots.json";
+import { googleDirections } from "../lib/navigation";
+
+const quickLinks = [
+  { href: "/parking/", label: "找停車場", icon: "🅿️" },
+  { href: "/toilets/", label: "找公廁", icon: "🚻" },
+  { href: "/map/", label: "看完整地圖", icon: "🗺️" },
+  { href: "/photo-spots/", label: "看拍照景點", icon: "📷" },
+];
+
+const homeSpots = photoSpots.items.filter((spot) =>
+  ["spot-front", "spot-under", "spot-flowers"].includes(spot.id),
+);
+
+const itineraries = [
+  {
+    href: "/itineraries/one-hour/",
+    title: "1 小時快速走法",
+    description: "停南端廣場，上橋拍照、逛蝴蝶公園，適合順路停留。",
+    tag: "順路停留",
+  },
+  {
+    href: "/itineraries/half-day/",
+    title: "西螺半日遊",
+    description: "大橋＋延平老街＋東市場＋福興宮，走路就能完成的經典路線。",
+    tag: "最受歡迎",
+  },
+  {
+    href: "/itineraries/one-day/",
+    title: "親子一日遊",
+    description: "上午大橋與蝴蝶公園放電，下午老街吃吃喝喝，行程有餘裕。",
+    tag: "親子友善",
+  },
+];
+
+const structuredData = [
+  {
+    "@context": "https://schema.org",
+    "@type": "TouristAttraction",
+    name: "西螺大橋",
+    description:
+      "橫跨濁水溪、連接雲林西螺與彰化溪州的紅色鋼桁架橋，1953年通車，現為觀光步行與自行車橋樑。",
+    address: {
+      "@type": "PostalAddress",
+      addressRegion: "雲林縣",
+      addressLocality: "西螺鎮",
+      addressCountry: "TW",
+    },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: site.bridge.latitude,
+      longitude: site.bridge.longitude,
+    },
+    isAccessibleForFree: true,
+  },
+];
+---
+
+<BaseLayout
+  title="西螺大橋玩樂指南｜停車、公廁、天氣與拍照地圖"
+  description="西螺大橋停車場、公廁、當地天氣、親子設施、拍照點、周邊景點與行程路線一次整理。"
+  path="/"
+  structuredData={structuredData}
+>
+  <!-- 第一屏 -->
+  <section class="relative overflow-hidden bg-cream-dark">
+    <div class="max-w-6xl mx-auto px-4 py-10 md:py-14 grid md:grid-cols-2 gap-8 items-center">
+      <div>
+        <h1 class="text-3xl md:text-4xl font-bold text-ink leading-snug">
+          西螺大橋怎麼玩？
+        </h1>
+        <p class="mt-4 text-ink/70 leading-relaxed">
+          停車、公廁、當地天氣、親子設施、最佳拍照位置與周邊行程，一次規劃好。
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a
+            href="/map/"
+            class="inline-flex items-center justify-center rounded-lg bg-bridge text-white font-bold px-6 py-3 min-h-12 hover:bg-bridge-dark"
+          >
+            查看實用地圖
+          </a>
+          <a
+            href={googleDirections(site.bridge.latitude, site.bridge.longitude, {
+              name: site.bridge.name,
+              googlePlaceId: site.bridge.googlePlaceId,
+              travelMode: "driving",
+            })}
+            target="_blank"
+            rel="noopener"
+            class="inline-flex items-center justify-center rounded-lg border-2 border-river text-river-dark font-bold px-6 py-3 min-h-12 hover:bg-river/10"
+          >
+            導航到西螺大橋
+          </a>
+        </div>
+      </div>
+      <img
+        src="/images/hero-bridge.svg"
+        alt="西螺大橋插畫：紅色鋼桁架橋橫跨濁水溪，前景為綠色稻田"
+        width="1600"
+        height="900"
+        class="rounded-xl shadow-md w-full h-auto"
+        fetchpriority="high"
+      />
+    </div>
+  </section>
+
+  <!-- 四大快速入口 -->
+  <section aria-label="快速入口" class="max-w-6xl mx-auto px-4 -mt-6 md:-mt-8 relative z-10">
+    <ul class="grid grid-cols-2 md:grid-cols-4 gap-3">
+      {
+        quickLinks.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class="flex items-center justify-center gap-2 bg-white border border-ink/10 rounded-xl shadow-sm px-4 py-4 min-h-14 font-bold text-ink hover:border-bridge hover:text-bridge"
+            >
+              <span aria-hidden="true" class="text-xl">
+                {link.icon}
+              </span>
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- 自動天氣 -->
+  <WeatherCard />
+
+  <!-- 實用地圖 -->
+  <section class="max-w-6xl mx-auto px-4 mt-14">
+    <h2 class="text-2xl font-bold text-ink">實用地圖</h2>
+    <p class="text-sm text-ink/60 mt-1">
+      停車場、公廁、拍照點與周邊景點位置一目瞭然。
+    </p>
+    <a
+      href="/map/"
+      class="block mt-5 rounded-xl overflow-hidden border border-ink/10 shadow-sm hover:shadow-md group"
+    >
+      <img
+        src="/images/map-preview.svg"
+        alt="西螺大橋周邊示意圖：大橋位於北側跨越濁水溪，南側依序為蝴蝶公園、延平老街、東市場與福興宮"
+        width="800"
+        height="450"
+        class="w-full h-auto"
+        loading="lazy"
+      />
+      <span
+        class="block bg-river text-white text-center font-bold py-3.5 group-hover:bg-river-dark"
+      >
+        開啟完整互動地圖 →
+      </span>
+    </a>
+  </section>
+
+  <!-- 拍照推薦 -->
+  <section class="max-w-6xl mx-auto px-4 mt-14">
+    <div class="flex items-baseline justify-between gap-4 flex-wrap">
+      <h2 class="text-2xl font-bold text-ink">拍照推薦</h2>
+      <a
+        href="/photo-spots/"
+        class="text-river-dark font-medium hover:underline py-2">全部 6 個拍照點 →</a
+      >
+    </div>
+    <ul class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5">
+      {
+        homeSpots.map((spot) => (
+          <li class="bg-white border border-ink/10 rounded-xl overflow-hidden flex flex-col">
+            <img
+              src={spot.image}
+              alt={`${spot.name}示意插畫`}
+              width="800"
+              height="500"
+              class="w-full h-auto"
+              loading="lazy"
+            />
+            <div class="p-5 flex flex-col gap-2 flex-1">
+              <h3 class="font-bold text-ink">{spot.name}</h3>
+              <p class="text-sm text-ink/70 leading-relaxed flex-1">
+                {spot.description}
+              </p>
+              <dl class="text-xs text-ink/60 space-y-1">
+                <div class="flex gap-1">
+                  <dt class="shrink-0 font-medium">適合時間：</dt>
+                  <dd>{spot.bestTime}</dd>
+                </div>
+                <div class="flex gap-1">
+                  <dt class="shrink-0 font-medium">步行時間：</dt>
+                  <dd>約 {spot.walkingMinutes} 分鐘</dd>
+                </div>
+                <div class="flex gap-1">
+                  <dt class="shrink-0 font-medium">手機拍攝：</dt>
+                  <dd>{spot.phoneFriendly ? "適合" : "建議相機與長焦"}</dd>
+                </div>
+              </dl>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- 行程推薦 -->
+  <section class="max-w-6xl mx-auto px-4 mt-14">
+    <h2 class="text-2xl font-bold text-ink">行程推薦</h2>
+    <ul class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5">
+      {
+        itineraries.map((itinerary) => (
+          <li>
+            <a
+              href={itinerary.href}
+              class="block bg-white border border-ink/10 rounded-xl p-5 h-full hover:border-bridge"
+            >
+              <span class="inline-block text-xs font-bold text-bridge bg-bridge/10 rounded-full px-2.5 py-1">
+                {itinerary.tag}
+              </span>
+              <h3 class="font-bold text-ink mt-2.5">{itinerary.title}</h3>
+              <p class="text-sm text-ink/70 mt-1.5 leading-relaxed">
+                {itinerary.description}
+              </p>
+              <span class="inline-block mt-3 text-sm text-river-dark font-medium">
+                查看路線 →
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+</BaseLayout>

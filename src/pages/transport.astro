@@ -1,0 +1,80 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/common/PageHeader.astro";
+import NavigateButtons from "../components/common/NavigateButtons.astro";
+import site from "../data/site.json";
+---
+
+<BaseLayout
+  title="西螺大橋怎麼去？開車、機車、公車與步行方式"
+  description="前往西螺大橋的交通方式整理：國道一號西螺交流道下、客運到西螺轉運站步行前往、機車與自行車路線，附導航連結。"
+  path="/transport/"
+>
+  <PageHeader
+    title="交通方式"
+    intro="西螺大橋位於雲林縣西螺鎮北側、濁水溪南岸。自行開車最方便，搭客運到西螺市區後步行約 15–20 分鐘也能抵達。"
+    crumbs={[{ href: "/transport/", label: "交通方式" }]}
+  />
+
+  <div class="max-w-4xl mx-auto px-4 mt-8 space-y-6">
+    <section class="bg-white border border-ink/10 rounded-xl p-6">
+      <h2 class="text-lg font-bold text-ink flex items-center gap-2">
+        <span aria-hidden="true">🚗</span>自行開車
+      </h2>
+      <ul class="mt-3 text-sm text-ink/70 leading-relaxed list-disc pl-5 space-y-1.5">
+        <li>國道一號 → 西螺交流道（230k）下 → 往西螺市區方向 → 沿指標約 10 分鐘抵達大橋南端。</li>
+        <li>從彰化方向可走台 1 線南下，過溪州後依「西螺大橋」指標前往北端（注意：汽車不可過橋，需繞行溪州大橋）。</li>
+        <li>建議直接導航「西螺大橋南端廣場」，停車後步行上橋。</li>
+      </ul>
+      <div class="mt-4">
+        <NavigateButtons
+          latitude={site.bridge.latitude}
+          longitude={site.bridge.longitude}
+          name="西螺大橋"
+          googlePlaceId={site.bridge.googlePlaceId}
+          travelMode="driving"
+        />
+      </div>
+    </section>
+
+    <section class="bg-white border border-ink/10 rounded-xl p-6">
+      <h2 class="text-lg font-bold text-ink flex items-center gap-2">
+        <span aria-hidden="true">🛵</span>騎機車、自行車
+      </h2>
+      <ul class="mt-3 text-sm text-ink/70 leading-relaxed list-disc pl-5 space-y-1.5">
+        <li>機車與自行車可直接騎上大橋通行（往返雲林、彰化），請依現場動線靠右慢行、禮讓行人。</li>
+        <li>大橋銜接濁水溪堤防自行車路線，適合安排單車半日行程。</li>
+        <li>南端廣場周邊設有機車停放區。</li>
+      </ul>
+    </section>
+
+    <section class="bg-white border border-ink/10 rounded-xl p-6">
+      <h2 class="text-lg font-bold text-ink flex items-center gap-2">
+        <span aria-hidden="true">🚌</span>搭公車、客運
+      </h2>
+      <ul class="mt-3 text-sm text-ink/70 leading-relaxed list-disc pl-5 space-y-1.5">
+        <li>可搭乘國道客運或市區客運至「西螺」站（西螺轉運站），多家客運行經斗六、虎尾、台中、台北等地。</li>
+        <li>下車後沿延平路往北步行約 15–20 分鐘（約 1.2 公里）即達大橋南端，途中會經過延平老街。</li>
+        <li>班次與路線以各客運公司最新公告為準，本站不提供即時時刻表。</li>
+      </ul>
+    </section>
+
+    <section class="bg-white border border-ink/10 rounded-xl p-6">
+      <h2 class="text-lg font-bold text-ink flex items-center gap-2">
+        <span aria-hidden="true">🚄</span>搭高鐵、台鐵轉乘
+      </h2>
+      <ul class="mt-3 text-sm text-ink/70 leading-relaxed list-disc pl-5 space-y-1.5">
+        <li>高鐵雲林站（虎尾）下車後，可轉乘客運或計程車前往西螺，車程約 30–40 分鐘。</li>
+        <li>台鐵斗六站下車後，轉乘往西螺方向的客運，車程約 40 分鐘。</li>
+      </ul>
+    </section>
+
+    <section class="bg-cream-dark rounded-xl p-6 text-sm text-ink/70 leading-relaxed">
+      <h2 class="font-bold text-ink mb-2">重要提醒</h2>
+      <ul class="list-disc pl-5 space-y-1.5">
+        <li><strong>汽車不能開上西螺大橋</strong>：大橋僅開放行人、自行車與機車通行，汽車往返雲彰兩岸請改走溪州大橋（台 1 線）。</li>
+        <li>活動日（燈節、文化節）周邊道路可能交通管制，請提早出發並聽從現場引導。</li>
+      </ul>
+    </section>
+  </div>
+</BaseLayout>

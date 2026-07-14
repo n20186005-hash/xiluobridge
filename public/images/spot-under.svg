@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="插畫：橋下仰望鋼樑與橋墩的幾何線條">
+  <defs>
+    <linearGradient id="su-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bcd9e4"/>
+      <stop offset="1" stop-color="#e8eef0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#su-sky)"/>
+  <!-- 橋底鋼樑（斜向透視） -->
+  <g stroke="#a52a27" stroke-width="26" stroke-linecap="round">
+    <path d="M-40 90 840 30"/>
+    <path d="M-40 210 840 130"/>
+  </g>
+  <g stroke="#c93632" stroke-width="12" stroke-linecap="round">
+    <path d="M40 84 100 199M100 199 190 74M190 74 250 189M250 189 340 63M340 63 400 179M400 179 490 53M490 53 550 169M550 169 640 43M640 43 700 159M700 159 780 36"/>
+  </g>
+  <!-- 橋墩 -->
+  <rect x="120" y="180" width="70" height="320" rx="8" fill="#b9a98c"/>
+  <rect x="108" y="168" width="94" height="26" rx="8" fill="#a5936f"/>
+  <rect x="560" y="140" width="60" height="360" rx="8" fill="#c4b598"/>
+  <rect x="550" y="130" width="80" height="24" rx="8" fill="#b0a17e"/>
+  <!-- 地面與河灘 -->
+  <path d="M0 440c200-24 420-28 600-18s160 12 200 10v68H0Z" fill="#9db08a"/>
+  <path d="M0 470c240-16 480-18 800-4v34H0Z" fill="#557a4d"/>
+</svg>

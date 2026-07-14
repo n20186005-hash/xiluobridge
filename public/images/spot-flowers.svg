@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="插畫：蝴蝶公園花海與草坪，背景是紅色大橋">
+  <defs>
+    <linearGradient id="fl-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d3e6ed"/>
+      <stop offset="1" stop-color="#f6eed6"/>
+    </linearGradient>
+    <g id="fl-panel" stroke="#c93632" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 168v62M0 168l28 62 28-62"/>
+    </g>
+    <g id="flower">
+      <circle r="9" fill="#e77fb3"/>
+      <circle r="3.5" fill="#f3c15f"/>
+    </g>
+  </defs>
+  <rect width="800" height="500" fill="url(#fl-sky)"/>
+  <!-- 背景大橋 -->
+  <use href="#fl-panel" x="20"/><use href="#fl-panel" x="76"/><use href="#fl-panel" x="132"/>
+  <use href="#fl-panel" x="188"/><use href="#fl-panel" x="244"/><use href="#fl-panel" x="300"/>
+  <use href="#fl-panel" x="356"/><use href="#fl-panel" x="412"/><use href="#fl-panel" x="468"/>
+  <use href="#fl-panel" x="524"/><use href="#fl-panel" x="580"/><use href="#fl-panel" x="636"/>
+  <use href="#fl-panel" x="692"/>
+  <path d="M10 168h780M10 230h780" stroke="#c93632" stroke-width="7" stroke-linecap="round" fill="none"/>
+  <path d="M10 242h780" stroke="#a52a27" stroke-width="6" stroke-linecap="round" fill="none"/>
+  <!-- 草坪 -->
+  <path d="M0 260h800v240H0Z" fill="#6d9861"/>
+  <path d="M0 340h800v160H0Z" fill="#557a4d"/>
+  <!-- 花海 -->
+  <use href="#flower" x="80" y="380"/><use href="#flower" x="150" y="430"/>
+  <use href="#flower" x="230" y="390"/><use href="#flower" x="310" y="450"/>
+  <use href="#flower" x="390" y="400"/><use href="#flower" x="470" y="445"/>
+  <use href="#flower" x="545" y="385"/><use href="#flower" x="625" y="440"/>
+  <use href="#flower" x="700" y="395"/><use href="#flower" x="755" y="455"/>
+  <use href="#flower" x="40" y="460"/><use href="#flower" x="670" y="470"/>
+  <!-- 蝴蝶 -->
+  <g fill="#e9a23b">
+    <path d="M560 320c-14-18-34-16-34 2s20 20 34 6c14 14 34 12 34-6s-20-20-34-2Z"/>
+    <circle cx="560" cy="326" r="4" fill="#222b2d"/>
+  </g>
+  <g fill="#e77fb3" opacity="0.9">
+    <path d="M210 300c-10-13-24-11-24 1s14 15 24 5c10 10 24 7 24-5s-14-14-24-1Z"/>
+  </g>
+</svg>

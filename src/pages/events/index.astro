@@ -1,0 +1,56 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHeader from "../../components/common/PageHeader.astro";
+import eventsData from "../../data/events.json";
+---
+
+<BaseLayout
+  title="西螺大橋活動資訊：燈節、文化節與交通管制"
+  description="西螺大橋年度活動整理：蝴蝶公園藝術燈節、西螺大橋觀光文化節，含日期、地點與活動日交通管制注意事項。"
+  path="/events/"
+>
+  <PageHeader
+    title="活動資訊"
+    intro="大橋周邊不定期舉辦燈節、觀光文化節與市集。以下整理常見活動類型；日期與管制方式請以主辦單位公告為準。"
+    crumbs={[{ href: "/events/", label: "活動資訊" }]}
+  />
+
+  <div class="max-w-4xl mx-auto px-4 mt-8">
+    <ul class="space-y-5">
+      {
+        eventsData.items.map((event) => (
+            <li class="bg-white border border-ink/10 rounded-xl p-6">
+              <h2 class="text-lg font-bold text-ink">{event.name}</h2>
+              <dl class="mt-3 text-sm text-ink/70 space-y-1">
+                <div class="flex gap-2">
+                  <dt class="font-medium shrink-0">常見時段：</dt>
+                  <dd>{event.timing}</dd>
+                </div>
+                <div class="flex gap-2">
+                  <dt class="font-medium shrink-0">地點：</dt>
+                  <dd>{event.location}</dd>
+                </div>
+              </dl>
+              <p class="mt-3 text-sm text-ink/70 leading-relaxed">
+                {event.description}
+              </p>
+              <p class="mt-2 text-sm text-alert leading-relaxed">
+                <strong>交通：</strong>
+                {event.trafficNotes}
+              </p>
+              <a
+                href={event.officialUrl}
+                target="_blank"
+                rel="noopener"
+                class="inline-block mt-4 text-sm text-river-dark underline"
+              >查看主辦單位資訊</a>
+            </li>
+          ))
+      }
+    </ul>
+
+    <p class="mt-8 text-sm text-ink/60 leading-relaxed">
+      本站不維護即時活動狀態。確切日期、停車安排與交通管制，以雲林縣政府、西螺鎮公所及活動主辦單位公告為準。
+    </p>
+  </div>
+</BaseLayout>

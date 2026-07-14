@@ -1,0 +1,45 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/common/PageHeader.astro";
+---
+
+<BaseLayout
+  title="西螺大橋管制與安全提醒"
+  description="西螺大橋常見的天候、活動與養護管制情況，以及出發前可查閱的主管機關資訊。"
+  path="/closure/"
+>
+  <PageHeader
+    title="管制與安全提醒"
+    intro="本站不維護即時開放或封閉狀態。出發前請留意天氣，抵達後依現場標示與主管機關公告通行。"
+    crumbs={[{ href: "/closure/", label: "管制與安全提醒" }]}
+  />
+
+  <div class="max-w-4xl mx-auto px-4 mt-8">
+    <section class="bg-white border border-river/30 rounded-xl p-6 md:p-8">
+      <h2 class="text-lg font-bold text-ink">出發前可以做什麼</h2>
+      <ul class="mt-3 text-sm text-ink/70 leading-relaxed list-disc pl-5 space-y-2">
+        <li>查看首頁自動天氣，特別留意降雨機率與陣風。</li>
+        <li>活動日前往主辦單位網站確認日期、停車與道路管制。</li>
+        <li>到達現場後，以封鎖線、告示牌及工作人員指示為準。</li>
+      </ul>
+      <div class="mt-5 flex flex-wrap gap-3">
+        <a href="/" class="inline-flex items-center min-h-11 rounded-lg bg-river text-white font-bold px-4 py-2 hover:bg-river-dark">查看首頁天氣</a>
+        <a href="https://www.yunlin.gov.tw/" target="_blank" rel="noopener" class="inline-flex items-center min-h-11 rounded-lg border border-river text-river-dark font-bold px-4 py-2 hover:bg-river/10">雲林縣政府</a>
+      </div>
+    </section>
+
+    <section class="mt-10 bg-cream-dark rounded-xl p-6 text-sm text-ink/70 leading-relaxed">
+      <h2 class="font-bold text-ink mb-2">常見的管制情況</h2>
+      <ul class="list-disc pl-5 space-y-1.5">
+        <li><strong>天候管制：</strong>颱風、強風或濁水溪汛期時，橋面與河堤區可能臨時封閉。</li>
+        <li><strong>活動管制：</strong>燈節與文化節期間，橋面及周邊道路依活動需要管制通行。</li>
+        <li><strong>養護施工：</strong>橋體油漆、結構檢測期間可能分段圍籬施工。</li>
+      </ul>
+      <p class="mt-3">
+        可查閱：雲林縣政府、
+        <a href="https://tour.yunlin.gov.tw/" class="underline" rel="noopener">慢遊雲林</a>
+        、西螺鎮公所及活動主辦單位網站。
+      </p>
+    </section>
+  </div>
+</BaseLayout>

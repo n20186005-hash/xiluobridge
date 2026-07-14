@@ -1,0 +1,28 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="找不到頁面｜西螺大橋玩樂指南"
+  description="您要找的頁面不存在，回到西螺大橋玩樂指南首頁查看停車、公廁、天氣與景點資訊。"
+  path="/404/"
+  hideAlert
+>
+  <div class="max-w-2xl mx-auto px-4 py-20 text-center">
+    <p class="text-6xl font-bold text-bridge">404</p>
+    <h1 class="text-2xl font-bold text-ink mt-4">這條路不通往西螺大橋</h1>
+    <p class="text-ink/70 mt-3">您要找的頁面不存在或已搬家。</p>
+    <div class="mt-8 flex flex-wrap gap-3 justify-center">
+      <a
+        href="/"
+        class="inline-flex items-center justify-center rounded-lg bg-bridge text-white font-bold px-6 py-3 min-h-12 hover:bg-bridge-dark"
+        >回到首頁</a
+      >
+      <a
+        href="/map/"
+        class="inline-flex items-center justify-center rounded-lg border-2 border-river text-river-dark font-bold px-6 py-3 min-h-12 hover:bg-river/10"
+        >看完整地圖</a
+      >
+    </div>
+  </div>
+</BaseLayout>

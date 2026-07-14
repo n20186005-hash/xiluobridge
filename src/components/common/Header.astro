@@ -1,0 +1,136 @@
+---
+const nav = [
+  { href: "/parking/", label: "停車" },
+  { href: "/toilets/", label: "公廁" },
+  { href: "/map/", label: "地圖" },
+  { href: "/photo-spots/", label: "拍照" },
+  { href: "/family/", label: "親子" },
+  { href: "/transport/", label: "交通" },
+  { href: "/nearby/", label: "周邊" },
+];
+
+const more = [
+  { href: "/itineraries/", label: "行程路線" },
+  { href: "/events/", label: "活動資訊" },
+  { href: "/closure/", label: "管制提醒" },
+  { href: "/history/", label: "大橋歷史" },
+  { href: "/faq/", label: "常見問題" },
+  { href: "/about/", label: "關於本站" },
+];
+
+const current = Astro.url.pathname;
+---
+
+<header class="bg-white border-b-4 border-bridge sticky top-0 z-40 shadow-sm">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="flex items-center justify-between h-16">
+      <a href="/" class="flex items-center gap-2.5 min-h-11">
+        <svg
+          width="36"
+          height="36"
+          viewBox="0 0 48 48"
+          aria-hidden="true"
+          class="shrink-0"
+        >
+          <path
+            d="M4 30h40M8 30V20l8-8 8 8 8-8 8 8v10M16 12v18M32 12v18M8 20h32"
+            stroke="#c93632"
+            stroke-width="3"
+            fill="none"
+            stroke-linecap="round"
+            stroke-linejoin="round"></path>
+          <path
+            d="M4 36c4 0 4 3 8 3s4-3 8-3 4 3 8 3 4-3 8-3 4 3 8 3"
+            stroke="#2d7895"
+            stroke-width="2.5"
+            fill="none"
+            stroke-linecap="round"></path>
+        </svg>
+        <span class="font-bold text-lg text-ink">西螺大橋玩樂指南</span>
+      </a>
+
+      <nav aria-label="主選單" class="hidden lg:flex items-center gap-1">
+        {
+          nav.map((item) => (
+            <a
+              href={item.href}
+              aria-current={current === item.href ? "page" : undefined}
+              class:list={[
+                "px-3 py-2.5 rounded-md text-sm font-medium min-h-11 inline-flex items-center",
+                current === item.href
+                  ? "bg-bridge text-white"
+                  : "text-ink hover:bg-cream",
+              ]}
+            >
+              {item.label}
+            </a>
+          ))
+        }
+        <details class="relative">
+          <summary
+            class="px-3 py-2.5 rounded-md text-sm font-medium cursor-pointer list-none min-h-11 inline-flex items-center text-ink hover:bg-cream"
+          >
+            更多 ▾
+          </summary>
+          <ul
+            class="absolute right-0 mt-1 w-44 bg-white border border-ink/10 rounded-lg shadow-lg py-2"
+          >
+            {
+              more.map((item) => (
+                <li>
+                  <a
+                    href={item.href}
+                    class="block px-4 py-2.5 text-sm text-ink hover:bg-cream"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </details>
+      </nav>
+
+      <details class="lg:hidden relative">
+        <summary
+          class="list-none cursor-pointer p-3 -mr-2 rounded-md hover:bg-cream min-h-11 min-w-11 inline-flex items-center justify-center"
+          aria-label="開啟選單"
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M4 6h16M4 12h16M4 18h16"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"></path>
+          </svg>
+          <span class="sr-only">選單</span>
+        </summary>
+        <nav
+          aria-label="行動版選單"
+          class="absolute right-0 mt-2 w-56 bg-white border border-ink/10 rounded-lg shadow-lg py-2 max-h-[70vh] overflow-y-auto"
+        >
+          <ul>
+            {
+              [...nav, ...more].map((item) => (
+                <li>
+                  <a
+                    href={item.href}
+                    aria-current={current === item.href ? "page" : undefined}
+                    class:list={[
+                      "block px-4 py-3 text-sm",
+                      current === item.href
+                        ? "text-bridge font-bold"
+                        : "text-ink hover:bg-cream",
+                    ]}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>

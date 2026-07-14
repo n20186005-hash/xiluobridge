@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="插畫：從南端橋頭望向大橋，紅色桁架向遠方延伸">
+  <defs>
+    <linearGradient id="sf-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d3e6ed"/>
+      <stop offset="1" stop-color="#f5ecd2"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#sf-sky)"/>
+  <!-- 路面 -->
+  <path d="M270 500 385 210h30L530 500Z" fill="#8b8578"/>
+  <path d="M396 500 400 210h1l4 290Z" fill="#f2e9d5"/>
+  <!-- 透視桁架框 -->
+  <g stroke="#c93632" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-width="16" d="M120 500V120h560v380M120 120 260 500M680 120 540 500"/>
+    <path stroke-width="10" d="M230 420V190h340v230M230 190l90 230M570 190l-90 230"/>
+    <path stroke-width="7" d="M300 360V230h200v130M300 230l60 130M500 230l-60 130"/>
+    <path stroke-width="4" d="M345 310v-70h110v70M345 240l35 70M455 240l-35 70"/>
+    <path stroke-width="3" d="M375 275v-27h50v27"/>
+  </g>
+  <circle cx="655" cy="80" r="34" fill="#f3c15f" opacity="0.9"/>
+</svg>

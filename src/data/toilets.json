@@ -1,0 +1,60 @@
+{
+  "items": [
+    {
+      "id": "toilet-plaza",
+      "name": "大橋南端廣場公廁",
+      "latitude": 23.8046,
+      "longitude": 120.4592,
+      "openingHours": "全天開放（依現場為準）",
+      "accessible": true,
+      "babyChanging": false,
+      "nightLighting": true,
+      "toiletPaper": "unknown",
+      "walkingMinutes": 1,
+      "routeNotes": "位於南端廣場旁，距離大橋入口最近的公廁。",
+      "sourceType": "editorial"
+    },
+    {
+      "id": "toilet-butterfly",
+      "name": "蝴蝶公園公廁",
+      "latitude": 23.8039,
+      "longitude": 120.4611,
+      "openingHours": "依現場公告",
+      "accessible": true,
+      "babyChanging": false,
+      "nightLighting": false,
+      "toiletPaper": "unknown",
+      "walkingMinutes": 5,
+      "routeNotes": "位於園區步道旁，帶小孩在草坪活動時最方便。",
+      "sourceType": "editorial"
+    },
+    {
+      "id": "toilet-market",
+      "name": "西螺東市場公廁",
+      "latitude": 23.8012,
+      "longitude": 120.4626,
+      "openingHours": "市場營業時間",
+      "accessible": false,
+      "babyChanging": false,
+      "nightLighting": false,
+      "toiletPaper": "unknown",
+      "walkingMinutes": 9,
+      "routeNotes": "逛老街時可利用，位於東市場建築內。",
+      "sourceType": "editorial"
+    },
+    {
+      "id": "toilet-convenience",
+      "name": "延平路便利商店（替代如廁點）",
+      "latitude": 23.8005,
+      "longitude": 120.4618,
+      "openingHours": "24 小時",
+      "accessible": false,
+      "babyChanging": false,
+      "nightLighting": true,
+      "toiletPaper": "yes",
+      "walkingMinutes": 10,
+      "routeNotes": "夜間公廁關閉時的備援選項，使用前請先詢問店員。",
+      "sourceType": "editorial"
+    }
+  ]
+}

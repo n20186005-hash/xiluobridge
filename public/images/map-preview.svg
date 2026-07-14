@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="西螺大橋周邊示意圖：大橋位於北側跨越濁水溪，南側依序為蝴蝶公園、延平老街、東市場與福興宮">
+  <rect width="800" height="450" fill="#f0ead8"/>
+  <!-- 濁水溪 -->
+  <path d="M0 40C160 20 340 30 520 55s220 30 280 25v90c-120 10-300-5-480-30S80 120 0 130Z" fill="#8fc0d4"/>
+  <text x="620" y="95" font-size="20" font-family="system-ui, 'PingFang TC', sans-serif" fill="#1f5a72">濁水溪</text>
+  <!-- 大橋 -->
+  <g transform="rotate(8 400 105)">
+    <rect x="330" y="30" width="18" height="150" fill="#c93632" rx="4"/>
+    <g stroke="#a52a27" stroke-width="4">
+      <path d="M330 50h18M330 75h18M330 100h18M330 125h18M330 150h18"/>
+    </g>
+  </g>
+  <text x="368" y="150" font-size="20" font-weight="bold" font-family="system-ui, 'PingFang TC', sans-serif" fill="#a52a27">西螺大橋</text>
+  <!-- 道路 -->
+  <g stroke="#d8cbaa" stroke-width="14" fill="none" stroke-linecap="round">
+    <path d="M348 190c10 60 6 130-10 250"/>
+    <path d="M120 300h580"/>
+    <path d="M348 250c120-6 260-2 380 12"/>
+  </g>
+  <g stroke="#ffffff" stroke-width="2.5" fill="none" stroke-dasharray="10 10">
+    <path d="M348 190c10 60 6 130-10 250"/>
+    <path d="M120 300h580"/>
+  </g>
+  <!-- 綠地 -->
+  <ellipse cx="470" cy="200" rx="80" ry="42" fill="#9dbb8a"/>
+  <text x="470" y="206" text-anchor="middle" font-size="17" font-family="system-ui, 'PingFang TC', sans-serif" fill="#40603a">蝴蝶公園</text>
+  <!-- 地標點 -->
+  <g font-family="system-ui, 'PingFang TC', sans-serif" font-size="16" fill="#222b2d">
+    <circle cx="320" cy="225" r="11" fill="#2d7895"/>
+    <text x="304" y="212">🅿 大橋南端停車場</text>
+    <circle cx="340" cy="360" r="11" fill="#c93632"/>
+    <text x="356" y="352">延平老街</text>
+    <circle cx="470" cy="330" r="11" fill="#e9a23b"/>
+    <text x="486" y="324">東市場</text>
+    <circle cx="560" cy="392" r="11" fill="#8a5a3b"/>
+    <text x="576" y="386">福興宮</text>
+  </g>
+  <!-- 指北針 -->
+  <g transform="translate(730 380)">
+    <circle r="26" fill="#ffffff" stroke="#222b2d" stroke-width="2"/>
+    <path d="M0-18 8 8H-8Z" fill="#c93632"/>
+    <text y="20" text-anchor="middle" font-size="13" font-family="system-ui" fill="#222b2d">N</text>
+  </g>
+  <text x="20" y="430" font-size="13" font-family="system-ui, 'PingFang TC', sans-serif" fill="#6b6455">示意圖，非精確比例。點擊開啟完整互動地圖。</text>
+</svg>

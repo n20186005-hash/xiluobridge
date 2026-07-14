@@ -1,0 +1,109 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHeader from "../../components/common/PageHeader.astro";
+
+export interface Step {
+  time: string;
+  title: string;
+  description: string;
+  link?: { href: string; label: string };
+}
+
+interface Props {
+  title: string;
+  pageTitle: string;
+  description: string;
+  path: string;
+  intro: string;
+  duration: string;
+  suitable: string;
+  steps: Step[];
+  tips: string[];
+}
+
+const {
+  title,
+  pageTitle,
+  description,
+  path,
+  intro,
+  duration,
+  suitable,
+  steps,
+  tips,
+} = Astro.props;
+
+const others = [
+  { href: "/itineraries/one-hour/", label: "1 小時快速走法" },
+  { href: "/itineraries/half-day/", label: "西螺半日遊" },
+  { href: "/itineraries/one-day/", label: "親子一日遊" },
+].filter((item) => item.href !== path);
+---
+
+<BaseLayout title={pageTitle} description={description} path={path}>
+  <PageHeader
+    title={title}
+    intro={intro}
+    crumbs={[
+      { href: "/itineraries/", label: "行程路線" },
+      { href: path, label: title },
+    ]}
+  />
+
+  <div class="max-w-3xl mx-auto px-4 mt-8">
+    <div class="flex flex-wrap gap-3 text-sm">
+      <span class="bg-bridge/10 text-bridge font-medium rounded-full px-3.5 py-1.5">
+        ⏱ 全程 {duration}
+      </span>
+      <span class="bg-field/10 text-field-dark font-medium rounded-full px-3.5 py-1.5">
+        {suitable}
+      </span>
+    </div>
+
+    <ol class="mt-8 space-y-0 border-l-2 border-bridge/30 pl-6 relative">
+      {
+        steps.map((step) => (
+          <li class="pb-8 relative">
+            <span
+              class="absolute -left-[31px] top-1 w-4 h-4 rounded-full bg-bridge border-4 border-cream"
+              aria-hidden="true"
+            />
+            <p class="text-sm font-bold text-bridge">{step.time}</p>
+            <h2 class="font-bold text-ink mt-1">{step.title}</h2>
+            <p class="text-sm text-ink/70 mt-1.5 leading-relaxed">
+              {step.description}
+            </p>
+            {step.link && (
+              <a
+                href={step.link.href}
+                class="inline-block mt-2 text-sm text-river-dark underline py-1"
+              >
+                {step.link.label}
+              </a>
+            )}
+          </li>
+        ))
+      }
+    </ol>
+
+    <section class="bg-cream-dark rounded-xl p-6 text-sm text-ink/70 leading-relaxed">
+      <h2 class="font-bold text-ink mb-2">路線提醒</h2>
+      <ul class="list-disc pl-5 space-y-1.5">
+        {tips.map((tip) => <li>{tip}</li>)}
+      </ul>
+    </section>
+
+    <nav aria-label="其他路線" class="mt-8 flex flex-wrap gap-3">
+      {
+        others.map((other) => (
+          <a
+            href={other.href}
+            class="inline-flex items-center bg-white border border-ink/15 rounded-lg px-4 py-2.5 min-h-11 text-sm font-medium text-ink hover:border-bridge hover:text-bridge"
+          >
+            {other.label} →
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</BaseLayout>

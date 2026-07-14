@@ -1,0 +1,86 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHeader from "../../components/common/PageHeader.astro";
+import NavigateButtons from "../../components/common/NavigateButtons.astro";
+import photoSpots from "../../data/photo-spots.json";
+---
+
+<BaseLayout
+  title="西螺大橋拍照景點：夕陽、橋下與蝴蝶公園"
+  description="西螺大橋 6 個拍照點完整攻略：正面延伸、桁架隧道、橋下幾何、花海紅橋、河堤夕陽與夜間點燈，附建議時間與焦段。"
+  path="/photo-spots/"
+>
+  <PageHeader
+    title="拍照景點"
+    intro="從經典正面構圖到河堤夕陽剪影，這裡整理 6 個實際好拍的位置。多數點手機就能拍，夕陽與夜景建議帶腳架。"
+    crumbs={[{ href: "/photo-spots/", label: "拍照景點" }]}
+  />
+
+  <div class="max-w-5xl mx-auto px-4 mt-8">
+    <ul class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {
+        photoSpots.items.map((spot) => (
+          <li class="bg-white border border-ink/10 rounded-xl overflow-hidden flex flex-col">
+            <img
+              src={spot.image}
+              alt={`${spot.name}示意插畫`}
+              width="800"
+              height="500"
+              class="w-full h-auto"
+              loading="lazy"
+            />
+            <div class="p-6 flex flex-col gap-3 flex-1">
+              <h2 class="text-lg font-bold text-ink">{spot.name}</h2>
+              <p class="text-sm text-ink/70 leading-relaxed">
+                {spot.description}
+              </p>
+              <dl class="grid grid-cols-2 gap-2 text-sm">
+                <div class="bg-cream rounded-lg p-3">
+                  <dt class="text-xs text-ink/60">適合時間</dt>
+                  <dd class="font-medium text-ink mt-0.5">{spot.bestTime}</dd>
+                </div>
+                <div class="bg-cream rounded-lg p-3">
+                  <dt class="text-xs text-ink/60">建議焦段</dt>
+                  <dd class="font-medium text-ink mt-0.5">
+                    {spot.focalLength}
+                  </dd>
+                </div>
+                <div class="bg-cream rounded-lg p-3">
+                  <dt class="text-xs text-ink/60">手機拍攝</dt>
+                  <dd class="font-medium text-ink mt-0.5">
+                    {spot.phoneFriendly ? "適合" : "建議相機"}
+                  </dd>
+                </div>
+                <div class="bg-cream rounded-lg p-3">
+                  <dt class="text-xs text-ink/60">從南端步行</dt>
+                  <dd class="font-medium text-ink mt-0.5">
+                    約 {spot.walkingMinutes} 分鐘
+                  </dd>
+                </div>
+              </dl>
+              <div class="mt-auto pt-2">
+                <NavigateButtons
+                  latitude={spot.latitude}
+                  longitude={spot.longitude}
+                  name={spot.name}
+                  travelMode="walking"
+                  compact
+                />
+              </div>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+
+    <section class="mt-10 bg-cream-dark rounded-xl p-6 text-sm text-ink/70 leading-relaxed">
+      <h2 class="font-bold text-ink mb-2">拍攝提醒</h2>
+      <ul class="list-disc pl-5 space-y-1.5">
+        <li>橋面有機車與自行車通行，站在車道中間構圖時請注意來車，快拍快離。</li>
+        <li>空拍機屬管制行為，起飛前請確認河川區域與相關法規。</li>
+        <li>花海為季節性景觀（多在秋冬花季），並非全年皆有，實際花況依當年度栽種安排。</li>
+        <li>本頁圖片為本站繪製的構圖示意插畫，非實景照片。</li>
+      </ul>
+    </section>
+  </div>
+</BaseLayout>

@@ -1,0 +1,165 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/common/PageHeader.astro";
+import NavigateButtons from "../components/common/NavigateButtons.astro";
+import parkingData from "../data/parking.json";
+import toiletsData from "../data/toilets.json";
+import photoSpots from "../data/photo-spots.json";
+import facilities from "../data/facilities.json";
+import nearby from "../data/nearby.json";
+import type { TravelMode } from "../lib/navigation";
+
+type MapLayer = "parking" | "toilet" | "photo" | "facility" | "nearby";
+
+type MapPlace = {
+  id: string;
+  name: string;
+  lat: number;
+  lng: number;
+  layer: MapLayer;
+  note: string;
+  pointLabel: string;
+  travelMode: TravelMode;
+  googlePlaceId?: string;
+  applePlaceId?: string;
+};
+
+const places: MapPlace[] = [
+  ...parkingData.items.map((item) => ({
+    id: item.id,
+    name: item.name,
+    lat: item.latitude,
+    lng: item.longitude,
+    layer: "parking" as const,
+    note: `步行約 ${item.walkingMinutes} 分鐘｜${item.fee}`,
+    pointLabel: "車輛入口／停車參考點",
+    travelMode: "driving" as const,
+  })),
+  ...toiletsData.items.map((item) => ({
+    id: item.id,
+    name: item.name,
+    lat: item.latitude,
+    lng: item.longitude,
+    layer: "toilet" as const,
+    note: `${item.openingHours}${item.accessible ? "｜無障礙" : ""}`,
+    pointLabel: "步行入口",
+    travelMode: "walking" as const,
+  })),
+  ...photoSpots.items.map((item) => ({
+    id: item.id,
+    name: item.name,
+    lat: item.latitude,
+    lng: item.longitude,
+    layer: "photo" as const,
+    note: item.bestTime,
+    pointLabel: "拍攝站位",
+    travelMode: "walking" as const,
+  })),
+  ...facilities.items.map((item) => ({
+    id: item.id,
+    name: item.name,
+    lat: item.latitude,
+    lng: item.longitude,
+    layer: "facility" as const,
+    note: item.description,
+    pointLabel: "設施位置",
+    travelMode: "walking" as const,
+  })),
+  ...nearby.items.map((item) => ({
+    id: item.id,
+    name: item.name,
+    lat: item.latitude,
+    lng: item.longitude,
+    layer: "nearby" as const,
+    note: `步行約 ${item.walkingMinutes} 分鐘｜建議停留 ${item.stayMinutes}`,
+    pointLabel: "遊客入口／景點位置",
+    travelMode: "walking" as const,
+    googlePlaceId: "googlePlaceId" in item ? item.googlePlaceId : undefined,
+  })),
+];
+
+const layerGroups = [
+  { key: "parking", label: "停車場", places: places.filter((p) => p.layer === "parking") },
+  { key: "toilet", label: "公廁", places: places.filter((p) => p.layer === "toilet") },
+  { key: "photo", label: "拍照點", places: places.filter((p) => p.layer === "photo") },
+  { key: "facility", label: "親子與設施", places: places.filter((p) => p.layer === "facility") },
+  { key: "nearby", label: "周邊景點", places: places.filter((p) => p.layer === "nearby") },
+];
+
+---
+
+<BaseLayout
+  title="西螺大橋 Google 地圖：停車場、公廁、拍照點一次看"
+  description="西螺大橋 Google 內嵌地圖，含停車場、公廁、拍照點、親子設施與周邊景點，每個地點都可開啟 Google Maps 或 Apple 地圖導航。"
+  path="/map/"
+>
+  <PageHeader
+    title="Google 地圖"
+    intro="上方內嵌地圖可查看西螺大橋廣場與周邊道路；下方完整地點列表提供停車、公廁、拍照、親子設施與周邊景點的 Google Maps／Apple 地圖導航。"
+    crumbs={[{ href: "/map/", label: "Google 地圖" }]}
+  />
+
+  <div class="max-w-6xl mx-auto px-4 mt-8">
+    <div class="rounded-xl border border-ink/10 bg-cream-dark overflow-hidden shadow-sm">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3650.384872768085!2d120.45707177697378!3d23.804909386678382!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x346eb44009174ccf%3A0xe5cda253cfa32045!2z6KW_6J665aSn5qGl5bm_5Zy6!5e0!3m2!1szh-CN!2stw!4v1784022286436!5m2!1szh-CN!2stw"
+        width="600"
+        height="450"
+        style="border:0;"
+        allowfullscreen
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+        title="西螺大橋廣場 Google 地圖"
+        class="block w-full h-[60vh] min-h-96"
+      ></iframe>
+    </div>
+    <p class="mt-2 text-xs text-ink/50">
+      內嵌地圖顯示西螺大橋廣場；完整分類地點與導航請使用下方列表。
+    </p>
+
+    <section class="mt-10">
+      <h2 class="text-xl font-bold text-ink">全部地點列表</h2>
+      <p class="text-sm text-ink/60 mt-1">
+        每個地點均提供 Google Maps 與 Apple 地圖導航；停車點預設駕車，其餘地點預設步行。
+      </p>
+      {
+        layerGroups.map((group) => (
+          <div class="mt-6">
+            <h3 class="font-bold text-ink border-l-4 border-bridge pl-3">
+              {group.label}
+            </h3>
+            <ul class="mt-3 space-y-3">
+              {group.places.map((place) => (
+                <li class="bg-white border border-ink/10 rounded-lg p-4 flex flex-wrap items-center justify-between gap-4">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <p class="font-medium text-ink">{place.name}</p>
+                      {place.googlePlaceId && (
+                        <span class="text-[11px] font-medium text-river-dark bg-river/10 rounded-full px-2 py-0.5">
+                          Google Place ID
+                        </span>
+                      )}
+                    </div>
+                    <p class="text-sm text-ink/60 mt-0.5">{place.note}</p>
+                    <p class="text-xs text-ink/50 mt-1">
+                      {place.pointLabel}｜{place.lat}, {place.lng}
+                    </p>
+                  </div>
+                  <NavigateButtons
+                    latitude={place.lat}
+                    longitude={place.lng}
+                    name={place.name}
+                    googlePlaceId={place.googlePlaceId}
+                    applePlaceId={place.applePlaceId}
+                    travelMode={place.travelMode}
+                    compact
+                  />
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </section>
+  </div>
+</BaseLayout>

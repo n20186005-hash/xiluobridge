@@ -1,0 +1,17 @@
+{
+  "name": "西螺大橋玩樂指南",
+  "short_name": "西螺大橋",
+  "description": "停車、公廁、開放狀況與拍照地圖",
+  "lang": "zh-Hant-TW",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f7f2e8",
+  "theme_color": "#c93632",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

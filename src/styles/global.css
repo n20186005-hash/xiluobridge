@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+  /* 品牌色彩（見 doc.md 三、品牌與視覺設計） */
+  --color-bridge: #c93632; /* 大橋紅 */
+  --color-bridge-dark: #a52a27;
+  --color-river: #2d7895; /* 濁水溪藍 */
+  --color-river-dark: #1f5a72;
+  --color-field: #557a4d; /* 稻田綠 */
+  --color-field-dark: #40603a;
+  --color-cream: #f7f2e8; /* 米白背景 */
+  --color-cream-dark: #efe6d4;
+  --color-ink: #222b2d; /* 深灰文字 */
+  --color-alert: #c94c2f; /* 警示橘紅 */
+
+  --font-sans:
+    system-ui, -apple-system, BlinkMacSystemFont, "PingFang TC",
+    "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 鍵盤操作焦點樣式 */
+:focus-visible {
+  outline: 3px solid var(--color-river);
+  outline-offset: 2px;
+  border-radius: 2px;
+}

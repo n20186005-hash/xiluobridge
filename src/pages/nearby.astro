@@ -1,0 +1,78 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/common/PageHeader.astro";
+import NavigateButtons from "../components/common/NavigateButtons.astro";
+import nearbyData from "../data/nearby.json";
+---
+
+<BaseLayout
+  title="西螺大橋周邊景點：老街、福興宮與東市場"
+  description="西螺大橋玩完去哪裡？延平老街、福興宮、東市場、醬油觀光工廠、振文書院與蝴蝶公園，含步行時間與建議停留時間。"
+  path="/nearby/"
+>
+  <PageHeader
+    title="周邊景點"
+    intro="大橋周邊步行可達多個景點，串起來就是充實的半日遊。每個景點都附步行時間與建議停留時間，方便安排行程。"
+    crumbs={[{ href: "/nearby/", label: "周邊景點" }]}
+  />
+
+  <div class="max-w-5xl mx-auto px-4 mt-8">
+    <ul class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {
+        nearbyData.items.map((place) => (
+          <li class="bg-white border border-ink/10 rounded-xl overflow-hidden flex flex-col">
+            <img
+              src={place.image}
+              alt={`${place.name}示意插畫`}
+              width="800"
+              height="500"
+              class="w-full h-auto"
+              loading="lazy"
+            />
+            <div class="p-6 flex flex-col gap-3 flex-1">
+              <div class="flex items-baseline justify-between gap-2 flex-wrap">
+                <h2 class="text-lg font-bold text-ink">{place.name}</h2>
+                <span class="text-xs font-medium text-river-dark bg-river/10 rounded-full px-2.5 py-1">
+                  步行約 {place.walkingMinutes} 分鐘
+                </span>
+              </div>
+              <p class="text-sm text-ink/70 leading-relaxed">
+                {place.description}
+              </p>
+              <dl class="text-sm text-ink/60 space-y-1">
+                <div class="flex gap-1">
+                  <dt class="font-medium shrink-0">距離：</dt>
+                  <dd>約 {place.distanceMeters} 公尺</dd>
+                </div>
+                <div class="flex gap-1">
+                  <dt class="font-medium shrink-0">建議停留：</dt>
+                  <dd>{place.stayMinutes}</dd>
+                </div>
+                <div class="flex gap-1">
+                  <dt class="font-medium shrink-0">小提醒：</dt>
+                  <dd>{place.tips}</dd>
+                </div>
+              </dl>
+              <div class="mt-auto pt-2">
+                <NavigateButtons
+                  latitude={place.latitude}
+                  longitude={place.longitude}
+                  name={place.name}
+                  googlePlaceId={place.googlePlaceId}
+                  travelMode="walking"
+                  compact
+                />
+              </div>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="mt-8 text-sm text-ink/60">
+      想把這些景點串成路線？看看
+      <a href="/itineraries/half-day/" class="underline text-river-dark font-medium">西螺半日遊</a>
+      的走法。
+    </p>
+  </div>
+</BaseLayout>
