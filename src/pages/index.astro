@@ -40,29 +40,39 @@ const itineraries = [
 const structuredData = [
   {
     "@context": "https://schema.org",
-    "@type": "TouristAttraction",
-    name: "西螺大橋",
+    "@type": ["TouristAttraction", "Park", "Place"],
+    name: site.plaza.name,
+    alternateName: [site.bridge.name, site.plaza.englishName],
     description:
-      "橫跨濁水溪、連接雲林西螺與彰化溪州的紅色鋼桁架橋，1953年通車，現為觀光步行與自行車橋樑。",
+      "西螺大橋廣場（Xi Luo Bridge Plaza）是雲林西螺的河濱公園與觀光廣場，連接紅色鋼桁架橋西螺大橋，含蝴蝶公園、大草坪與橋下空間，免費開放。",
     address: {
       "@type": "PostalAddress",
-      addressRegion: "雲林縣",
-      addressLocality: "西螺鎮",
-      addressCountry: "TW",
+      streetAddress: site.plaza.streetAddress,
+      addressLocality: site.plaza.addressLocality,
+      addressRegion: site.plaza.addressRegion,
+      addressCountry: site.plaza.addressCountry,
     },
     geo: {
       "@type": "GeoCoordinates",
-      latitude: site.bridge.latitude,
-      longitude: site.bridge.longitude,
+      latitude: site.plaza.latitude,
+      longitude: site.plaza.longitude,
     },
+    hasMap: site.plaza.mapsUrl,
+    sameAs: [site.plaza.mapsUrl],
     isAccessibleForFree: true,
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: site.plaza.rating,
+      reviewCount: site.plaza.ratingCount,
+      bestRating: 5,
+    },
   },
 ];
 ---
 
 <BaseLayout
-  title="西螺大橋玩樂指南｜停車、公廁、天氣與拍照地圖"
-  description="西螺大橋停車場、公廁、當地天氣、親子設施、拍照點、周邊景點與行程路線一次整理。"
+  title="西螺大橋廣場公園｜雲林西螺景點、地址導航、私房拍照打卡攻略"
+  description="西螺大橋廣場（雲林西螺景點）怎麼玩？停車場、免費公廁、即時天氣、私房拍照點、親子設施、周邊老街與行程路線一次整理，附地址與導航。"
   path="/"
   structuredData={structuredData}
 >
@@ -71,10 +81,10 @@ const structuredData = [
     <div class="max-w-6xl mx-auto px-4 py-10 md:py-14 grid md:grid-cols-2 gap-8 items-center">
       <div>
         <h1 class="text-3xl md:text-4xl font-bold text-ink leading-snug">
-          西螺大橋怎麼玩？
+          西螺大橋廣場與周邊景點指南
         </h1>
         <p class="mt-4 text-ink/70 leading-relaxed">
-          停車、公廁、當地天氣、親子設施、最佳拍照位置與周邊行程，一次規劃好。
+          雲林西螺最具代表性的河濱公園與紅色鋼桁架橋。停車、公廁、當地天氣、親子設施、私房拍照位置與周邊老街行程，一次規劃好。
         </p>
         <div class="mt-6 flex flex-wrap gap-3">
           <a
@@ -134,9 +144,9 @@ const structuredData = [
 
   <!-- 實用地圖 -->
   <section class="max-w-6xl mx-auto px-4 mt-14">
-    <h2 class="text-2xl font-bold text-ink">實用地圖</h2>
+    <h2 class="text-2xl font-bold text-ink">西螺大橋廣場地圖與打卡景點</h2>
     <p class="text-sm text-ink/60 mt-1">
-      停車場、公廁、拍照點與周邊景點位置一目瞭然。
+      停車場、公廁、拍照點與周邊景點位置一目瞭然，方便規劃西螺大橋公園的一日遊動線。
     </p>
     <a
       href="/map/"
@@ -161,7 +171,7 @@ const structuredData = [
   <!-- 拍照推薦 -->
   <section class="max-w-6xl mx-auto px-4 mt-14">
     <div class="flex items-baseline justify-between gap-4 flex-wrap">
-      <h2 class="text-2xl font-bold text-ink">拍照推薦</h2>
+      <h2 class="text-2xl font-bold text-ink">西螺拍照景點與大橋打卡點</h2>
       <a
         href="/photo-spots/"
         class="text-river-dark font-medium hover:underline py-2">全部 6 個拍照點 →</a
@@ -207,7 +217,10 @@ const structuredData = [
 
   <!-- 行程推薦 -->
   <section class="max-w-6xl mx-auto px-4 mt-14">
-    <h2 class="text-2xl font-bold text-ink">行程推薦</h2>
+    <h2 class="text-2xl font-bold text-ink">西螺私房景點與親子一日遊推薦</h2>
+    <p class="text-sm text-ink/60 mt-1">
+      從大橋廣場到老街，安排順路停留、半日遊與雲林親子一日遊，懶人包路線直接抄。
+    </p>
     <ul class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5">
       {
         itineraries.map((itinerary) => (
@@ -231,6 +244,46 @@ const structuredData = [
         ))
       }
     </ul>
-  </section>
+    </section>
 
-</BaseLayout>
+    <!-- 相關推薦：關鍵字錨點，傳遞頁面權重 -->
+    <section class="max-w-6xl mx-auto px-4 mt-14 mb-4">
+    <h2 class="text-2xl font-bold text-ink">更多西螺大橋攻略</h2>
+    <ul class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5">
+    <li>
+      <a
+        href="/parking/"
+        class="block bg-white border border-ink/10 rounded-xl p-5 h-full hover:border-bridge"
+      >
+        <h3 class="font-bold text-ink">西螺老街免費停車場指南</h3>
+        <p class="text-sm text-ink/70 mt-1.5 leading-relaxed">
+          南端廣場與延平老街周邊免費停車場位置、步行時間與「西螺大橋怎麼走」路線。
+        </p>
+      </a>
+    </li>
+    <li>
+      <a
+        href="/photo-spots/"
+        class="block bg-white border border-ink/10 rounded-xl p-5 h-full hover:border-bridge"
+      >
+        <h3 class="font-bold text-ink">西螺大橋拍照景點推薦</h3>
+        <p class="text-sm text-ink/70 mt-1.5 leading-relaxed">
+          橋下公園、桁架隧道、河堤夕陽與夜間點燈等網美打卡角度一次看。
+        </p>
+      </a>
+    </li>
+    <li>
+      <a
+        href="/itineraries/one-day/"
+        class="block bg-white border border-ink/10 rounded-xl p-5 h-full hover:border-bridge"
+      >
+        <h3 class="font-bold text-ink">雲林親子一日遊行程</h3>
+        <p class="text-sm text-ink/70 mt-1.5 leading-relaxed">
+          蝴蝶公園大草坪放電、老街覓食，免費戶外公園親子路線規劃。
+        </p>
+      </a>
+    </li>
+    </ul>
+    </section>
+
+    </BaseLayout>

@@ -18,18 +18,42 @@ const suitableLabels: Record<string, string> = {
 ---
 
 <BaseLayout
-  title="西螺大橋停車資訊：停車場、費用與步行時間"
-  description="西螺大橋停車攻略：南端廣場停車場、蝴蝶公園與延平老街周邊車位，含費用、步行時間、活動日注意事項與導航連結。"
+  title="西螺大橋怎麼走？延平老街免費停車場與交通路線地圖"
+  description="西螺大橋停車攻略：西螺大橋怎麼走（開車／大眾運輸）、南端廣場停車場、西螺老街停車場與延平老街免費停車場位置，含費用、步行時間與導航。"
   path="/parking/"
 >
   <PageHeader
     title="停車資訊"
-    intro="一般日建議直接停大橋南端廣場停車場，步行 2 分鐘即達橋頭；大型活動日南端停車場可能封閉或滿位，建議改停延平老街周邊再步行前往。"
+    intro="一般日建議直接停大橋南端廣場停車場，步行 2 分鐘即達橋頭；大型活動日南端停車場可能封閉或滿位，建議改停延平老街周邊再步行前往。想知道「西螺大橋怎麼走」？下方整理開車與大眾運輸路線。"
     crumbs={[{ href: "/parking/", label: "停車資訊" }]}
   />
 
   <div class="max-w-4xl mx-auto px-4 mt-8">
-    <ul class="space-y-5">
+    <section class="bg-white border border-ink/10 rounded-xl p-6">
+      <h2 class="text-lg font-bold text-ink flex items-center gap-2">
+        <span aria-hidden="true">🧭</span>西螺大橋怎麼走？
+      </h2>
+      <ul class="mt-3 text-sm text-ink/70 leading-relaxed list-disc pl-5 space-y-1.5">
+        <li><strong>開車：</strong>國道一號 → 西螺交流道（230k）下 → 往西螺市區 → 沿指標約 10 分鐘抵達大橋南端廣場；建議直接導航「西螺大橋南端廣場停車場」。</li>
+        <li><strong>大眾運輸：</strong>搭乘客運至西螺轉運站，下車後沿延平路往北步行約 15–20 分鐘（約 1.2 公里）經延平老街到大橋南端。</li>
+        <li><strong>機車／自行車：</strong>可直接騎上大橋通行，南端廣場周邊設有機車停放區。</li>
+      </ul>
+      <p class="mt-3 text-sm text-ink/60 leading-relaxed">
+        更完整的交通方式、高鐵與台鐵轉乘，請看
+        <a href="/transport/" class="underline text-river-dark font-medium">西螺大橋交通方式</a>。
+      </p>
+    </section>
+
+    <section class="mt-8 bg-cream-dark rounded-xl p-6">
+      <h2 class="font-bold text-ink mb-2">西螺老街免費停車場重點</h2>
+      <ul class="text-sm text-ink/70 leading-relaxed list-disc pl-5 space-y-1.5">
+        <li>南端廣場停車場為鄰近大橋最方便的停車點，一般日免費開放（以現場公告為準）。</li>
+        <li>活動日滿位或封閉時，改停延平老街周邊路邊或民營停車場，再步行 10–15 分鐘前往。</li>
+        <li>下方清單標示各停車場類型、收費、步行時間與距離，便於安排「西螺老街停車場」動線。</li>
+      </ul>
+    </section>
+
+    <ul class="space-y-5 mt-8">
       {
         parkingData.items.map((lot) => (
           <li class="bg-white border border-ink/10 rounded-xl p-6">

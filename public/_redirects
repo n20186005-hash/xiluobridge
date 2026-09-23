@@ -1,0 +1,4 @@
+# 將 www 子網域 301 重新導向至主網域，集中 SEO 權重、避免重複收錄
+# http→https 請於 Cloudflare 控制台開啟「Always Use HTTPS」（本機 _headers 已下發 HSTS）
+http://www.xiluobridge.com/* https://xiluobridge.com/:splat 301
+https://www.xiluobridge.com/* https://xiluobridge.com/:splat 301

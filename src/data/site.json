@@ -11,5 +11,19 @@
     "longitude": 120.4596,
     "googlePlaceId": "ChIJrZs43EK0bjQRK3XsEqYto-Y",
     "address": "雲林縣西螺鎮大橋路（南端入口）"
+  },
+  "plaza": {
+    "name": "西螺大橋廣場",
+    "englishName": "Xi Luo Bridge Plaza",
+    "streetAddress": "福興里648號",
+    "addressLocality": "西螺鎮",
+    "addressRegion": "雲林縣",
+    "addressCountry": "TW",
+    "latitude": 23.8049,
+    "longitude": 120.4596,
+    "plusCode": "RF35+XV",
+    "mapsUrl": "https://maps.app.goo.gl/mafHzdsFBtpR1ifB9",
+    "rating": 4.4,
+    "ratingCount": 5144
   }
 }
