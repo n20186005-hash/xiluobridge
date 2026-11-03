@@ -107,14 +107,20 @@ const structuredData = [
           </a>
         </div>
       </div>
-      <img
-        src="/images/hero-bridge.svg"
-        alt="西螺大橋插畫：紅色鋼桁架橋橫跨濁水溪，前景為綠色稻田"
-        width="1600"
-        height="900"
-        class="rounded-xl shadow-md w-full h-auto"
-        fetchpriority="high"
-      />
+      <figure>
+        <img
+          src="/images/hero-bridge.jpg"
+          alt="西螺大橋實景：紅色鋼桁架橋橫跨草地與季節花田"
+          width="1280"
+          height="853"
+          class="rounded-xl shadow-md w-full h-auto"
+          fetchpriority="high"
+        />
+        <figcaption class="text-xs text-ink/60 mt-2">
+          實拍：<a href="https://commons.wikimedia.org/wiki/File:西螺大橋--張利聰.jpg" target="_blank" rel="noopener noreferrer" class="underline">Cpc3711</a> ·
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" class="underline">CC BY-SA 4.0</a>（Wikimedia Commons 等比例縮圖；花況隨季節變動）
+        </figcaption>
+      </figure>
     </div>
   </section>
 
@@ -183,14 +189,21 @@ const structuredData = [
           <li class="bg-white border border-ink/10 rounded-xl overflow-hidden flex flex-col">
             <img
               src={spot.image}
-              alt={`${spot.name}示意插畫`}
+              alt={`${spot.name}${spot.photoAuthor ? "實拍照片" : "示意插畫"}`}
               width="800"
               height="500"
-              class="w-full h-auto"
+              class="w-full aspect-[8/5] object-cover"
               loading="lazy"
             />
+            {spot.photoAuthor && (
+              <p class="px-4 pt-2 text-xs text-ink/60">
+                照片：<a href={spot.photoUrl} target="_blank" rel="noopener noreferrer" class="underline">{spot.photoAuthor}</a> ·
+                <a href={spot.photoLicenseUrl} target="_blank" rel="noopener noreferrer" class="underline">{spot.photoLicense}</a>
+              </p>
+            )}
             <div class="p-5 flex flex-col gap-2 flex-1">
               <h3 class="font-bold text-ink">{spot.name}</h3>
+              {spot.photoNote && <p class="text-xs text-ink/60">{spot.photoNote}</p>}
               <p class="text-sm text-ink/70 leading-relaxed flex-1">
                 {spot.description}
               </p>

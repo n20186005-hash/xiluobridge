@@ -23,14 +23,21 @@ import photoSpots from "../../data/photo-spots.json";
           <li class="bg-white border border-ink/10 rounded-xl overflow-hidden flex flex-col">
             <img
               src={spot.image}
-              alt={`${spot.name}示意插畫`}
+              alt={`${spot.name}${spot.photoAuthor ? "實拍照片" : "示意插畫"}`}
               width="800"
               height="500"
-              class="w-full h-auto"
+              class="w-full aspect-[8/5] object-cover"
               loading="lazy"
             />
+            {spot.photoAuthor && (
+              <p class="px-6 pt-2 text-xs text-ink/60">
+                實拍：<a href={spot.photoUrl} target="_blank" rel="noopener noreferrer" class="underline">{spot.photoAuthor}</a> ·
+                <a href={spot.photoLicenseUrl} target="_blank" rel="noopener noreferrer" class="underline">{spot.photoLicense}</a>（Wikimedia Commons）
+              </p>
+            )}
             <div class="p-6 flex flex-col gap-3 flex-1">
               <h2 class="text-lg font-bold text-ink">{spot.name}</h2>
+              {spot.photoNote && <p class="text-xs text-ink/60">{spot.photoNote}</p>}
               <p class="text-sm text-ink/70 leading-relaxed">
                 {spot.description}
               </p>
@@ -79,7 +86,7 @@ import photoSpots from "../../data/photo-spots.json";
         <li>橋面有機車與自行車通行，站在車道中間構圖時請注意來車，快拍快離。</li>
         <li>空拍機屬管制行為，起飛前請確認河川區域與相關法規。</li>
         <li>花海為季節性景觀（多在秋冬花季），並非全年皆有，實際花況依當年度栽種安排。</li>
-        <li>本頁圖片為本站繪製的構圖示意插畫，非實景照片。</li>
+        <li>本頁日間景點採用不同年份的實拍照片，網頁版面可能等比例縮小或裁切顯示，圖片原檔未改動；各圖下方列有攝影者與授權。夜間點燈圖片仍為本站繪製的示意插畫，並非實景照片。</li>
       </ul>
     </section>
   </div>
