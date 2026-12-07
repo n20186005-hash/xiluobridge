@@ -37,7 +37,8 @@ const others = [
   { href: "/itineraries/one-hour/", label: "1 小時快速走法" },
   { href: "/itineraries/half-day/", label: "西螺半日遊" },
   { href: "/itineraries/one-day/", label: "親子一日遊" },
-].filter((item) => item.href !== path);
+  { href: "/itineraries/xizhou-cross-river/", label: "西螺過橋順遊溪州" },
+].filter((item) => item.href !== path && (item.href !== "/itineraries/xizhou-cross-river/" || path !== "/itineraries/one-hour/"));
 ---
 
 <BaseLayout title={pageTitle} description={description} path={path}>

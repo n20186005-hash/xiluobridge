@@ -1255,5 +1255,153 @@
     "photoCredit": "台灣糖業",
     "officialMap": "",
     "rating": null
+  },
+  {
+    "slug": "xizhou-riverside-park",
+    "name": "溪州河濱公園",
+    "area": "溪州鄉",
+    "cardId": "",
+    "tagline": "從北岸草地回看整排紅色鋼桁架",
+    "intro": "溪州河濱公園位於西螺大橋北端，2026 年 10 月啟用。公園把北岸農地旁的空間整理成散步與親子遊憩區，從遊戲場走到草地邊，能用不同於西螺南端的方向看橋。",
+    "stay": "25–50 分鐘",
+    "route": [
+      "由北端入口辨認公園步道與遊戲區。",
+      "帶孩子時先在遊戲區停留，再往草地邊走。",
+      "最後從公園內回拍紅橋，確認回程交通再前往溪州街區。"
+    ],
+    "tip": "用草地作前景拍完整桁架。橋頭路口留給車輛通行，河川管制時留在開放範圍。",
+    "faq": [
+      [
+        "與彰化溪州公園是同一座嗎？",
+        "兩處是不同景點。河濱公園在西螺大橋北端，彰化溪州公園的正門在中央路三段138號。"
+      ],
+      [
+        "帶幼兒怎麼安排？",
+        "把河濱公園當作過橋第一站，先選孩子適用的遊具，再沿園內步道看橋。"
+      ]
+    ],
+    "address": "彰化縣溪州鄉，西螺大橋北端",
+    "hours": "白天遊覽，設施依現場公告",
+    "admission": "戶外公園，依現場開放範圍使用",
+    "access": "步行、單車或機車過橋前先看通行公告；汽車由台 1 線溪州大橋過河，再從彰化岸道路繞到公園。",
+    "manager": "",
+    "infoOffice": "彰化縣政府城市暨觀光發展處",
+    "source": "https://www.chcg.gov.tw/DTO/citytourism/03bulletin/bulletin02_con.aspx?bull_id=440112",
+    "image": "/images/nearby-guides/xizhou-riverside-park.webp",
+    "photoSource": "https://www.chcg.gov.tw/DTO/citytourism/03bulletin/bulletin02_con.aspx?bull_id=440112",
+    "photoCredit": "彰化縣政府城市暨觀光發展處",
+    "officialMap": "",
+    "rating": null
+  },
+  {
+    "slug": "xizhou-park",
+    "name": "彰化溪州公園",
+    "area": "溪州鄉",
+    "cardId": "",
+    "tagline": "從白色花架走到水景與樹蔭",
+    "intro": "彰化溪州公園的正門以白色花架迎客，園內有水景、苗木與林蔭步道。第一次來可先走正門附近主景，再依同行者的體力決定是否往森林區延伸。",
+    "stay": "60–90 分鐘",
+    "route": [
+      "從中央路正門進園，先走過白色花架與入口廣場。",
+      "沿主步道找水景，來回用同一個出口，接駁或取車較好找。",
+      "體力足夠再往苗木或森林區延伸，接近關門時間就回正門。"
+    ],
+    "tip": "在花架側面取景，把廊柱的重複線條帶進畫面。拍水景留在步道，帶孩子走林蔭段較省力。",
+    "faq": [
+      [
+        "只停一小時夠嗎？",
+        "正門、花架和附近水景可排成一段短遊；往森林區走要另留時間。"
+      ],
+      [
+        "活動日從哪個門入園？",
+        "依主辦方公布的入口與交通動線。平日第一次到訪可先定位中央路正門。"
+      ]
+    ],
+    "address": "彰化縣溪州鄉中央路三段138號",
+    "hours": "正門 05:30–17:30；東門 07:00–17:30，季節與活動調整看入口公告",
+    "admission": "免費入園",
+    "access": "從西螺自駕先走台 1 線溪州大橋，再導航中央路三段138號正門。搭公車可查員林客運 6882 的去回程停靠站及班次。",
+    "manager": "彰化縣政府農業處",
+    "infoOffice": "04-8899812",
+    "source": "https://tourism.chcg.gov.tw/AttractionsContent.aspx?chk=5a13b1a3-3259-4e49-8353-7ff30150fb71&id=333",
+    "image": "/images/nearby-guides/xizhou-park.webp",
+    "photoSource": "https://tourism.chcg.gov.tw/AttractionsContent.aspx?chk=5a13b1a3-3259-4e49-8353-7ff30150fb71&id=333",
+    "photoCredit": "彰化縣政府",
+    "officialMap": "",
+    "rating": null
+  },
+  {
+    "slug": "xizhou-houtian-temple",
+    "name": "溪州后天宮",
+    "area": "溪州鄉",
+    "cardId": "",
+    "tagline": "從東光路看濁水溪北岸的媽祖信仰",
+    "intro": "西螺大橋通車後，溪州成為南北香團的落腳點。東光路的后天宮正殿於 1965 年落成，廟口燕尾屋脊、剪黏與交趾裝飾值得抬頭慢看。",
+    "stay": "20–35 分鐘",
+    "route": [
+      "從東光路進廟埕，先看門面與燕尾屋脊。",
+      "沿殿前兩側找剪黏、交趾裝飾和磨石子圓柱。",
+      "參拜後從東光路回到街區，接復興路的成功事務所。"
+    ],
+    "tip": "從廟埕側面可拍到完整屋脊。進香時留出陣頭和香客動線，殿內拍攝先問廟方。",
+    "faq": [
+      [
+        "如何與西螺福興宮一起安排？",
+        "上午先逛西螺延平老街與福興宮，午餐後過河到溪州，再從東光路進后天宮。"
+      ],
+      [
+        "碰到進香人潮怎麼走？",
+        "把參拜當作獨立一站，留較多時間，依現場管制與廟方引導進出。"
+      ]
+    ],
+    "address": "彰化縣溪州鄉瓦厝村東光路20號",
+    "hours": "參拜與祭典時間請看廟方公告，或洽 04-8895014",
+    "admission": "依廟方參拜規範，香油隨喜",
+    "access": "從溪州市區前往東光路20號廟門；遇進香活動，在外圍合法停車，再按現場引導步行入廟埕。",
+    "manager": "溪州后天宮管理委員會",
+    "infoOffice": "",
+    "source": "https://www.taiwanmazu.org/products.php?func=p_detail&p_id=100&pc_parent=2",
+    "image": "/images/nearby-guides/xizhou-houtian-temple.webp",
+    "photoSource": "https://www.taiwanmazu.org/products.php?func=p_detail&p_id=100&pc_parent=2",
+    "photoCredit": "台灣媽祖聯誼會",
+    "officialMap": "",
+    "rating": null
+  },
+  {
+    "slug": "chenggong-office",
+    "name": "成功事務所（成功旅社）",
+    "area": "溪州鄉",
+    "cardId": "",
+    "tagline": "在復興路沿老旅社招牌找溪州街仔",
+    "intro": "復興路的成功旅社前身是醫院，後來改作旅社，2025 年底由地方團隊以成功事務所重新開門。街角還看得到舊招牌，可順著老屋門面認識溪州曾因糖業興盛的商業街區。",
+    "stay": "外觀 15–25 分鐘；室內活動另計",
+    "route": [
+      "到復興路50號對照舊旅社招牌與街角門面。",
+      "有開放或已報名活動時，再進事務所看展或參加講座。",
+      "離開後沿街區公共道路散步，再前往溪州公園。"
+    ],
+    "tip": "在人行空間拍樓層立面與街角招牌，店門及騎樓留給通行的人。",
+    "faq": [
+      [
+        "可以直接走進去參觀嗎？",
+        "先看事務所公告。沒有室內開放時，把這一站改成拍外觀和散步。"
+      ],
+      [
+        "地圖上找成功旅社還是成功事務所？",
+        "兩個名稱指向同一棟老屋，請核對彰化縣溪州鄉復興路50號。"
+      ]
+    ],
+    "address": "彰化縣溪州鄉復興路50號",
+    "hours": "街角外觀可從公共道路欣賞；室內按事務所當期活動與開放公告",
+    "admission": "街景免費欣賞，展覽、講座與手作依活動公告",
+    "access": "由溪州后天宮沿市區公共道路往復興路與中山路路口，抵達復興路50號；自駕先在街區找合法車位。",
+    "manager": "彰化縣莿仔埤圳產業文化協會",
+    "infoOffice": "",
+    "source": "https://www.telltaiwan.org/19567",
+    "image": "/images/nearby-guides/chenggong-office.webp",
+    "photoSource": "https://ourisland.pts.org.tw/content/9822",
+    "photoCredit": "公視《我們的島》",
+    "officialMap": "",
+    "rating": null
   }
 ]
