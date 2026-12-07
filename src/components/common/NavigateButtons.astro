@@ -7,6 +7,7 @@ interface Props {
   name: string;
   compact?: boolean;
   googlePlaceId?: string;
+  destinationQuery?: string;
   applePlaceId?: string;
   travelMode?: TravelMode;
 }
@@ -17,9 +18,17 @@ const {
   name,
   compact = false,
   googlePlaceId,
+  destinationQuery,
   applePlaceId,
   travelMode = "walking",
 } = Astro.props;
+
+const namedGoogle = destinationQuery && new URL("https://www.google.com/maps/dir/");
+const namedApple = destinationQuery && new URL("https://maps.apple.com/directions");
+if (destinationQuery && namedGoogle && namedApple) {
+  namedGoogle.search = new URLSearchParams({ api: "1", destination: destinationQuery, travelmode: travelMode }).toString();
+  namedApple.search = new URLSearchParams({ destination: destinationQuery, mode: travelMode }).toString();
+}
 
 const navigationOptions = {
   name,
@@ -31,7 +40,7 @@ const navigationOptions = {
 
 <div class="flex flex-wrap gap-2">
   <a
-    href={googleDirections(latitude, longitude, navigationOptions)}
+    href={(namedGoogle && namedGoogle.href) || googleDirections(latitude, longitude, navigationOptions)}
     target="_blank"
     rel="noopener"
     class:list={[
@@ -43,7 +52,7 @@ const navigationOptions = {
     Google Maps 導航<span class="sr-only">到{name}</span>
   </a>
   <a
-    href={appleDirections(latitude, longitude, navigationOptions)}
+    href={(namedApple && namedApple.href) || appleDirections(latitude, longitude, navigationOptions)}
     target="_blank"
     rel="noopener"
     class:list={[
