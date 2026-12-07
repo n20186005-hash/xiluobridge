@@ -9,7 +9,32 @@ export function getStaticPaths() {
 }
 
 const { place } = Astro.props;
-const note = notes[place.slug as keyof typeof notes] as (typeof notes)[keyof typeof notes] | undefined;
+interface FieldNote {
+  plan: string;
+  features: string;
+  photo: string;
+  faq: string[];
+  manager?: string;
+  history?: string;
+  arrival?: string;
+  notice?: string;
+}
+const note: FieldNote = notes[place.slug as keyof typeof notes];
+const firstPlanningSentence = note.plan.indexOf("。") + 1;
+const stayByArea: Record<string, string> = {
+  西螺鎮: "以延平路和西螺轉運站周邊為住宿搜尋起點，晚餐後可步行回住處，隔天再到橋頭。自駕先看住處是否有停車位。",
+  二崙鄉: "二崙景點分布在市區及兩條河岸，自駕可住西螺市區，安排一個白天往返二崙。搭車旅客選靠近西螺轉運站的住處，並先安排到景點的接駁。",
+  莿桐鄉: "搭臺鐵可優先找斗六車站周邊住宿，隔天再往莿桐聚落。行程要看花田時，把進村與回程接駁一起安排。",
+  虎尾鎮: "以林森路一段或虎尾市區為住宿搜尋起點，步行可串幾處街區景點。要搭高鐵離開時，另算往雲林站的轉乘時間。",
+  崙背鄉: "牧場與文化館可排同一個白天。需要接著走西螺或搭高鐵時，可分別以西螺市區或虎尾市區為住宿基地，再安排往返崙背的交通。",
+  斗南鎮: "搭火車可從臺鐵斗南站周邊找住宿；若晚上還安排斗六老街用餐，選斗六車站周邊較容易把晚餐與返程接在一起。",
+  斗六市: "以斗六車站和太平路之間找住宿，方便當晚步行用餐，翌日再搭臺鐵或轉乘。",
+  溪州鄉: "從西螺上午出發、下午過河的走法可住西螺市區。若隔天接北斗老街，則可先找北斗市區住宿，並確認停車與回程安排。",
+  竹塘鄉: "把河岸及竹塘景點排在白天。走西螺跨河線可從西螺市區往返；若隔天往溪湖，優先查看溪湖市區交通或停車較方便的住宿。",
+  埤頭鄉: "埤頭景點適合以北斗市區或溪湖市區為住宿起點。選住處時先看隔天要接北斗老街還是溪湖糖廠，再決定往哪邊走。",
+  溪湖鎮: "找溪湖市區或糖廠周邊的住宿，可把晚餐與隔日糖鐵安排在同一帶。要搭臺鐵時也可住員林車站附近，另排接駁。",
+  北斗鎮: "可從北斗市區與奠安宮周邊找住宿，晚上走老街吃飯，隔天往溪州或埤頭。自駕先確認住處的停車與進出道路。",
+};
 const gallery: Record<string, { caption: string; source?: string; credit?: string }> = {
   "taiwan-rice-castle": { caption: "台灣穀堡館舍外觀" },
   "ice-zongzi-museum": { caption: "冰粽發明館室內展示" },
@@ -60,48 +85,63 @@ const schema = {
     <section id="management" class="bg-white border border-ink/10 rounded-xl p-5 space-y-3">
       <h2 class="text-xl font-bold">關於{place.name}</h2>
       <p><strong>{place.manager ? "管理／營運單位" : "景點資訊窗口"}</strong>　{place.manager || place.infoOffice}</p>
-      <p>{note?.manager || place.intro}</p>
-      {note && <p><a class="underline text-river-dark" href="#visit-plan">查看遊覽建議</a></p>}
+      {note.manager && <p>{note.manager}</p>}
+      <p><a class="underline text-river-dark" href="#visit-plan">查看遊覽建議</a></p>
       <p><a class="underline text-river-dark" href={place.source}>查看景點公告與資料</a></p>
       {place.slug === "beidou-red-brick-market" && (
         <p><a class="underline text-river-dark" href="https://ws.bocach.gov.tw/001/Upload/1/relfile/10814/41327/b7d5f4ef-ceec-4bac-81a9-ef21f8d2ce0c.pdf#page=8">彰化縣文化局場地管理資料</a></p>
       )}
     </section>
 
-    {note && (
-      <section id="visit-plan">
-        <h2 class="text-xl font-bold">探索與遊覽建議</h2>
-        <p class="mt-2">{place.intro}</p>
-        <p class="mt-2">{note.plan}</p>
-      </section>
-    )}
+    <section id="explore">
+      <h2 class="text-xl font-bold">探索{place.name}</h2>
+      <p class="mt-2">{note.history ? place.intro : note.plan.slice(0, firstPlanningSentence)}</p>
+    </section>
+
+    <section id="visit-plan">
+      <h2 class="text-xl font-bold">遊覽建議</h2>
+      <p class="mt-2">{note.history ? note.plan : note.plan.slice(firstPlanningSentence)}</p>
+    </section>
+
+    <section>
+      <h2 class="text-xl font-bold">景點特色</h2>
+      <p class="mt-2">{note.features}</p>
+    </section>
 
     <section>
       <h2 class="text-xl font-bold">基本資訊</h2>
-      <dl class="mt-3 grid gap-3 sm:grid-cols-2 bg-white border border-ink/10 rounded-xl p-5">
-        <div><dt class="font-semibold">位置</dt><dd>{place.address}</dd></div>
-        <div><dt class="font-semibold">建議停留</dt><dd>{place.stay}</dd></div>
-        <div><dt class="font-semibold">開放時間</dt><dd>{place.hours}</dd></div>
-        <div><dt class="font-semibold">門票與預約</dt><dd>{place.admission}</dd></div>
-      </dl>
+      <table class="mt-3 w-full border-collapse bg-white text-left text-sm">
+        <tbody class="[&_th]:w-28 [&_th]:font-semibold [&_td]:p-3 [&_th]:p-3 [&_tr]:border-b [&_tr]:border-ink/10">
+          <tr><th scope="row">所在區域</th><td>{place.area}</td></tr>
+          <tr><th scope="row">地址或入口</th><td>{place.address}</td></tr>
+          <tr><th scope="row">建議停留</th><td>{place.stay}</td></tr>
+          <tr><th scope="row">{place.manager ? "管理／營運" : "參訪資訊"}</th><td>{place.manager || place.infoOffice}</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2 class="text-xl font-bold">開放時間</h2>
+      <p class="mt-2">{place.hours}</p>
+    </section>
+
+    <section>
+      <h2 class="text-xl font-bold">門票與預約</h2>
+      <p class="mt-2">{place.admission}</p>
     </section>
 
     <section>
       <h2 class="text-xl font-bold">交通方式</h2>
       <p class="mt-2">{place.access}</p>
-      {note && <p class="mt-2">{note.arrival}</p>}
+      {note.arrival && <p class="mt-2">{note.arrival}</p>}
       <a class="inline-block mt-3 font-medium underline text-river-dark" href={mapUrl}>在 Google 地圖開啟{place.name}</a>
     </section>
 
-    {note && (
-      <section>
-        <h2 class="text-xl font-bold">歷史與現場看點</h2>
-        <h3 class="mt-3 font-semibold">地方背景</h3>
-        <p>{note.history}</p>
-        <h3 class="mt-3 font-semibold">建築與觀察重點</h3>
-        <p>{note.features}</p>
-      </section>
-    )}
+    <section>
+      <h2 class="text-xl font-bold">歷史、文化與核心體驗</h2>
+      <p class="mt-2">{note.history || place.intro}</p>
+
+    </section>
 
     <section>
       <h2 class="text-xl font-bold">看點與遊覽路線</h2>
@@ -111,14 +151,14 @@ const schema = {
     </section>
 
     <section>
-      <h2 class="text-xl font-bold">拍照與遊覽須知</h2>
+      <h2 class="text-xl font-bold">遊覽須知</h2>
       <p class="mt-2">{place.tip}</p>
-      {note && (
-        <>
-          <h3 class="mt-3 font-semibold">遊覽須知</h3><p>{note.notice}</p>
-          <h3 class="mt-3 font-semibold">拍攝機位</h3><p>{note.photo}</p>
-        </>
-      )}
+      {note.notice && <p class="mt-2">{note.notice}</p>}
+    </section>
+
+    <section>
+      <h2 class="text-xl font-bold">拍攝機位</h2>
+      <p class="mt-2">{note.photo}</p>
     </section>
 
     {detailPhoto && (
@@ -132,6 +172,11 @@ const schema = {
         </figure>
       </section>
     )}
+
+    <section>
+      <h2 class="text-xl font-bold">住宿建議</h2>
+      <p class="mt-2">{stayByArea[place.area]}</p>
+    </section>
 
     <section id="reviews">
       <h2 class="text-xl font-bold">遊客評分與評論</h2>
@@ -149,11 +194,17 @@ const schema = {
       <h2 class="text-xl font-bold">常見問題</h2>
       <dl class="mt-3 space-y-4">
         {place.faq.map(([question, answer]) => <div><dt class="font-semibold">{question}</dt><dd>{answer}</dd></div>)}
-        {note && <div><dt class="font-semibold">{note.faq[0]}</dt><dd>{note.faq[1]}</dd></div>}
+        <div><dt class="font-semibold">{note.faq[0]}</dt><dd>{note.faq[1]}</dd></div>
         <div><dt class="font-semibold">建議停留多久？</dt><dd>{place.stay}</dd></div>
         <div><dt class="font-semibold">怎麼找到景點入口？</dt><dd>{place.access}</dd></div>
         <div><dt class="font-semibold">入場需要買票或預約嗎？</dt><dd>{place.admission}</dd></div>
       </dl>
+    </section>
+
+    <section>
+      <h2 class="text-xl font-bold">交通指南與地圖</h2>
+      <p class="mt-2">{place.address}</p>
+      <a class="inline-block mt-2 underline text-river-dark" href={mapUrl}>在 Google 地圖開啟{place.name}</a>
     </section>
 
     {related.length > 0 && (
