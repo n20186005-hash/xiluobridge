@@ -1588,5 +1588,190 @@
     "photoCredit": "台灣糖業",
     "officialMap": "",
     "rating": null
+  },
+  {
+    "slug": "taiwan-rice-castle",
+    "name": "台灣穀堡",
+    "area": "埤頭鄉",
+    "cardId": "",
+    "tagline": "從稻米樣本牆走到現代儲米桶",
+    "intro": "埤頭的台灣穀堡以一碗飯為主題。先在大廳看各地米粒樣品的形狀和顏色，再走進小屋式展間，沿窗看儲米設備，便能把稻米從田間到餐桌的過程串起來。",
+    "stay": "45–75 分鐘",
+    "route": [
+      "從正門進大廳，先找各國稻米樣本牆。",
+      "穿過屋中屋展間，看稻米加工與保存，再從窗邊辨認儲米設備。",
+      "報名體驗的家庭另留活動時間，接著可往彰化百寶村看老米倉。"
+    ],
+    "tip": "從展間側面拍整排樣本，拍儲米設備時留意玻璃反光，只在訪客區停留。",
+    "faq": [
+      [
+        "和彰化百寶村怎麼排？",
+        "台灣穀堡看米的品種、加工與儲存，百寶村看舊米倉建築和彰化物產。各自留一段時間。"
+      ],
+      [
+        "親子 DIY 怎麼安排？",
+        "先洽 04-8926088 確認當天項目、對象與費用，再安排參觀順序。"
+      ]
+    ],
+    "address": "彰化縣埤頭鄉彰水路二段526號",
+    "hours": "平日 08:00–17:00；假日 08:00–18:00",
+    "admission": "免費參觀，DIY 另計",
+    "access": "沿台 19 線往埤頭，將目的地設在彰水路二段526號的台灣穀堡，抵達後按參觀指標入場。",
+    "manager": "聯米國際股份有限公司",
+    "infoOffice": "",
+    "source": "https://www.ricecastle.com.tw/about",
+    "image": "/images/nearby-guides/taiwan-rice-castle.webp",
+    "photoSource": "https://tourism.chcg.gov.tw/AttractionsContent.aspx?chk=185bbed6-5d0e-4bed-bfe2-d39de5cf2602&id=28&l=TW",
+    "photoCredit": "彰化縣政府",
+    "officialMap": "",
+    "rating": null
+  },
+  {
+    "slug": "ice-zongzi-museum",
+    "name": "冰粽發明館",
+    "area": "埤頭鄉",
+    "cardId": "",
+    "tagline": "從麻糬老機器認識冰粽怎麼包",
+    "intro": "永泰美食從麻糬代工起家，參觀可先看舊機器與製程介紹，再認識冰粽的包法。館外彩繪由北斗在地學童參與，是進門前值得停下來看的作品。",
+    "stay": "35–60 分鐘，DIY 另留時間",
+    "route": [
+      "從外牆找學童彩繪，拍完再進館。",
+      "先在一樓看麻糬機器和圖文解說，再往開放的參觀與展示區。",
+      "有預約體驗就依指定場次入教室，結束後可順訪北斗街區。"
+    ],
+    "tip": "彩繪牆適合從斜側取景，把牆面和館舍一起拍入。別在出入口或車道佔位。",
+    "faq": [
+      [
+        "一定要做 DIY 才能安排這站嗎？",
+        "可單獨安排看彩繪和展區。專程來體驗時先洽 04-8783393 確認。"
+      ],
+      [
+        "適合和台灣穀堡同一天嗎？",
+        "可以，先看稻米加工，再看米食如何做成麻糬和冰粽。"
+      ]
+    ],
+    "address": "彰化縣埤頭鄉和豐村六號巷107號",
+    "hours": "08:30–17:00",
+    "admission": "DIY 與商品依館方公告收費",
+    "access": "開車從埤頭或北斗市區往和豐村，導航六號巷107號。接近館舍時放慢，按館方標示進入參觀區。",
+    "manager": "永泰美食企業",
+    "infoOffice": "",
+    "source": "https://tourism.chcg.gov.tw/AttractionsContent.aspx?chk=6EE5A914-5555-466A-A886-954875A9F656&id=562&l=TW",
+    "image": "/images/nearby-guides/ice-zongzi-museum.webp",
+    "photoSource": "https://tourism.chcg.gov.tw/AttractionsContent.aspx?chk=6EE5A914-5555-466A-A886-954875A9F656&id=562&l=TW",
+    "photoCredit": "彰化縣政府",
+    "officialMap": "",
+    "rating": null
+  },
+  {
+    "slug": "xihu-aircraft-park",
+    "name": "溪湖軍機公園",
+    "area": "溪湖鎮",
+    "cardId": "",
+    "tagline": "在社區公園近看退役飛機外形",
+    "intro": "溪湖軍機公園把退役飛機放進社區綠地。從步道看運輸機與細長機身的其他機型，可以觀察機翼、尾翼和機身比例，帶孩子時也能再留一段時間給遊具區。",
+    "stay": "25–45 分鐘",
+    "route": [
+      "由大同路或大政街一側進公園，先讀飛機旁的說明。",
+      "沿步道繞到機身側面，比較機翼和機尾輪廓。",
+      "帶小孩可轉往遊戲場，再回市區接糖廠或用餐。"
+    ],
+    "tip": "在步道側面拍全機，退幾步把翼尖留在畫面裡。留在開放地面，勿攀爬展示機。",
+    "faq": [
+      [
+        "可以和溪湖糖廠同遊嗎？",
+        "可以，兩處各有入口。糖廠先看五分車班次，軍機公園可排在前後的空檔。"
+      ],
+      [
+        "看飛機以外有何設施？",
+        "公園有組合遊具、鞦韆及共融搖晃設施，可照孩子年齡選擇。"
+      ]
+    ],
+    "address": "彰化縣溪湖鎮大同路132巷，大政街側",
+    "hours": "全天開放",
+    "admission": "免費入園",
+    "access": "從溪湖糖廠開往溪湖市區的大同路132巷，找大政街側的公園入口。公園沒有附設停車位，先找合法車位再走入。",
+    "manager": "溪湖鎮公所",
+    "infoOffice": "",
+    "source": "https://park.chcg.gov.tw/park/82",
+    "image": "/images/nearby-guides/xihu-aircraft-park.webp",
+    "photoSource": "https://tourism.chcg.gov.tw/AttractionsContent.aspx?chk=6b4cb59c-da40-4e45-9b52-55e1c2a6241a&id=299&l=TW",
+    "photoCredit": "彰化縣政府",
+    "officialMap": "",
+    "rating": null
+  },
+  {
+    "slug": "beidou-dianan-temple",
+    "name": "北斗奠安宮",
+    "area": "北斗鎮",
+    "cardId": "",
+    "tagline": "從寶斗廟口讀東螺街遷移後的媽祖信仰",
+    "intro": "奠安宮的前身與溪州舊眉一帶的東螺街有關。居民遷往寶斗後，廟宇成為北斗街的信仰中心。看完殿前雕飾和門面，可步行到新市街紅磚市場，對照廟口與市場的街區尺度。",
+    "stay": "25–45 分鐘",
+    "route": [
+      "從斗苑路先看廟埕與正面屋脊。",
+      "依參拜動線入殿，留意階序、樑柱與祭祀空間。",
+      "走出廟口後往新市街逛紅磚市場。"
+    ],
+    "tip": "從廟埕側邊取屋脊與入口，遇祭儀時把正門和通道留給信眾。",
+    "faq": [
+      [
+        "和溪州后天宮怎麼串？",
+        "先在溪州看后天宮，再到北斗奠安宮和紅磚市場，可把兩地的媽祖信仰與街區一起看。"
+      ],
+      [
+        "要從哪裡往紅磚市場？",
+        "從斗苑路廟前沿市區道路往新市街40號，按行人號誌過路。"
+      ]
+    ],
+    "address": "彰化縣北斗鎮斗苑路一段120號",
+    "hours": "06:00–22:00",
+    "admission": "依廟方參拜規範，香油隨喜",
+    "access": "從溪州往北斗市區，導航斗苑路一段120號，在街區外圍找合法車位再走往廟埕。",
+    "manager": "北斗奠安宮",
+    "infoOffice": "",
+    "source": "https://tourism.chcg.gov.tw/AttractionsContent.aspx?chk=a64bfe11-33ec-443e-b8ba-e08e3fbdf5e7&id=158&l=TW",
+    "image": "/images/nearby-guides/beidou-dianan-temple.webp",
+    "photoSource": "https://tourism.chcg.gov.tw/AttractionsContent.aspx?chk=a64bfe11-33ec-443e-b8ba-e08e3fbdf5e7&id=158&l=TW",
+    "photoCredit": "彰化縣政府",
+    "officialMap": "",
+    "rating": null
+  },
+  {
+    "slug": "beidou-red-brick-market",
+    "name": "北斗紅磚市場",
+    "area": "北斗鎮",
+    "cardId": "",
+    "tagline": "從新市街看清水紅磚與回字形市場格局",
+    "intro": "北斗紅磚市場是日治時期留下的公有市場建築。沿外側走一圈，可觀察清水紅磚牆、扶壁和水平雨庇；由轉角入口往內看，較容易理解市場圍成一圈的回字形配置。",
+    "stay": "25–45 分鐘",
+    "route": [
+      "由新市街辨認紅磚建築和轉角入口。",
+      "沿開放的街側看清水磚牆、扶壁與雨庇線條。",
+      "看完可穿回廟口街區用餐，通道開放時再入內。"
+    ],
+    "tip": "從轉角斜拍兩個立面，可同時帶出扶壁和橫向雨庇。拍攤位前先留意通行與店家意願。",
+    "faq": [
+      [
+        "只看外觀值得停嗎？",
+        "值得，清水磚、扶壁與洗石子線條主要從街側看得清楚。"
+      ],
+      [
+        "怎麼和奠安宮排一起？",
+        "先到斗苑路廟埕，再以新市街40號為市場停點，兩站之間步行即可。"
+      ]
+    ],
+    "address": "彰化縣北斗鎮新市街40號",
+    "hours": "外觀可沿街觀看，營業與室內開放依現場公告",
+    "admission": "街道外觀可自由欣賞，店家消費另計",
+    "access": "以新市街40號定位市場。若已在奠安宮，直接從廟口步行接新市街，無須再移車。",
+    "manager": "",
+    "infoOffice": "彰化縣旅遊資訊網",
+    "source": "https://tourism.chcg.gov.tw/LocalTravelContent.aspx?chk=db90a9cd-f1ea-41b8-befe-c42b7a63e647&id=102",
+    "image": "/images/nearby-guides/beidou-red-brick-market.webp",
+    "photoSource": "https://tourism.chcg.gov.tw/LocalTravelContent.aspx?chk=db90a9cd-f1ea-41b8-befe-c42b7a63e647&id=102",
+    "photoCredit": "彰化縣政府",
+    "officialMap": "",
+    "rating": null
   }
 ]
