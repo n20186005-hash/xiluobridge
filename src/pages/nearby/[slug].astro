@@ -27,7 +27,7 @@ const schema = {
   inLanguage: "zh-Hant-TW",
 };
 ---
-<BaseLayout title={title} description={place.intro} path={path} structuredData={[schema]}>
+<BaseLayout title={title} description={place.intro} path={path} structuredData={[schema]} attractionMapUrl={mapUrl}>
   <PageHeader title={place.name} intro={place.tagline} crumbs={[{ href: "/nearby/", label: "周邊景點" }]} />
   <article class="max-w-5xl mx-auto px-4 mt-8 space-y-8 leading-relaxed">
     <p class="flex flex-wrap gap-x-5 gap-y-2 text-sm">

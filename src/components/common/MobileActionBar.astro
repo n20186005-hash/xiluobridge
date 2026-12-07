@@ -2,11 +2,16 @@
 import site from "../../data/site.json";
 import { googleDirections } from "../../lib/navigation";
 
+interface Props {
+  attractionMapUrl?: string;
+}
+const { attractionMapUrl } = Astro.props;
+
 const { latitude, longitude, googlePlaceId, name } = site.bridge;
 
 const actions = [
   {
-    href: googleDirections(latitude, longitude, {
+    href: attractionMapUrl || googleDirections(latitude, longitude, {
       name,
       googlePlaceId,
       travelMode: "driving",
@@ -28,21 +33,22 @@ const actions = [
     icon: "M7 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4Zm10 0a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM5 8h4v6H8v7H6v-7H5V8Zm10 0h4l1.5 6H19l-1 7h-2l-1-7h-1.5L15 8Z",
   },
   {
-    href: "/map/",
-    label: "地圖",
+    href: attractionMapUrl ? "/nearby/#guides" : "/map/",
+    label: attractionMapUrl ? "周邊景點" : "地圖",
     external: false,
     icon: "M9 3 3 5v16l6-2 6 2 6-2V3l-6 2-6-2Zm0 2.2 6 2v11.6l-6-2V5.2Z",
   },
 ];
+const visibleActions = attractionMapUrl ? [actions[0], actions[3]] : actions;
 ---
 
 <nav
   aria-label="快速操作"
   class="fixed bottom-0 inset-x-0 z-40 bg-white border-t border-ink/10 shadow-[0_-2px_8px_rgba(0,0,0,0.08)] md:hidden"
 >
-  <ul class="grid grid-cols-4">
+  <ul class:list={["grid", attractionMapUrl ? "grid-cols-2" : "grid-cols-4"]}>
     {
-      actions.map((action) => (
+      visibleActions.map((action) => (
         <li>
           <a
             href={action.href}

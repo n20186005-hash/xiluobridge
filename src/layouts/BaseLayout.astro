@@ -15,9 +15,10 @@ interface Props {
   structuredData?: object[];
   /** 是否隱藏頂部警示列（例如狀況頁本身） */
   hideAlert?: boolean;
+  attractionMapUrl?: string;
 }
 
-const { title, description, path, structuredData = [], hideAlert = false } =
+const { title, description, path, structuredData = [], hideAlert = false, attractionMapUrl } =
   Astro.props;
 const canonical = `${site.domain}${path}`;
 
@@ -98,6 +99,6 @@ const baseSchema = [
       {!hideAlert && <AlertBar />}
       <Footer />
     </div>
-    <MobileActionBar />
+    <MobileActionBar attractionMapUrl={attractionMapUrl} />
   </body>
 </html>
