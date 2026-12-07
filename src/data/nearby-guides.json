@@ -1403,5 +1403,190 @@
     "photoCredit": "公視《我們的島》",
     "officialMap": "",
     "rating": null
+  },
+  {
+    "slug": "shuiwei-zhenwei-temple",
+    "name": "水尾震威宮",
+    "area": "溪州鄉",
+    "cardId": "",
+    "tagline": "到水尾庄廟看龍柱與濁水溪遷庄記憶",
+    "intro": "水尾震威宮在濁水溪北岸的水尾村，主祀伏魔大帝鍾馗。廟方沿革碑記下河水改道後聚落與廟宇遷移的經過。從西螺大橋北端順遊時，可以把河濱公園看到的河川地形接回庄廟的地方故事。",
+    "stay": "20–35 分鐘",
+    "route": [
+      "先在廟前辨認廟名、龍柱與屋脊。",
+      "進廟後依參拜動線走，留意沿革碑如何記錄遷庄。",
+      "從村東路返回，再往溪州街區用餐或看后天宮。"
+    ],
+    "tip": "在廟埕側邊仰拍屋脊和彩色龍柱，留出信眾從巷口進出的空間。",
+    "faq": [
+      [
+        "和溪州后天宮可以一起逛嗎？",
+        "可以。先在大橋北端看河景，再到水尾村，之後往東光路的后天宮。"
+      ],
+      [
+        "第一次參拜可以從哪裡開始？",
+        "從廟埕看入口標示，進殿後依廟方動線，想看碑文可等祭儀結束再靠近。"
+      ]
+    ],
+    "address": "彰化縣溪州鄉水尾村村東路1巷9號",
+    "hours": "參拜與祭典時段洽廟方 04-8890485",
+    "admission": "依廟方參拜規範，香油隨喜",
+    "access": "從溪州河濱公園往水尾村，導航到村東路1巷9號。巷口放慢，停車後沿公共巷道步行到廟前。",
+    "manager": "水尾震威宮",
+    "infoOffice": "",
+    "source": "https://tcmb.culture.tw/zh-tw/detail?id=478161&indexCode=Culture_Place",
+    "image": "/images/nearby-guides/shuiwei-zhenwei-temple.webp",
+    "photoSource": "https://www.17baibai.com.tw/temple/index/708",
+    "photoCredit": "拜好廟求好運",
+    "officialMap": "",
+    "rating": null
+  },
+  {
+    "slug": "wanjing-garden",
+    "name": "萬景藝苑",
+    "area": "溪州鄉",
+    "cardId": "",
+    "tagline": "從老樟救樹故事走進溪州庭園",
+    "intro": "萬景藝苑以保存移植老樹為起點，把原生植栽、曲橋、水塘與亭閣放進同一座庭園。走進木門後可先看樹蔭和水岸，再選一段庭園步道慢逛。",
+    "stay": "60–90 分鐘",
+    "route": [
+      "從中山路四段的木門入園，先看門楣和木構。",
+      "走向水塘與曲橋，觀察老樹如何成為庭園的遮蔭。",
+      "沿當日開放動線選一段回到門口，再決定是否接溪州公園。"
+    ],
+    "tip": "門前用正面構圖帶入格柵，水塘邊從開放步道取景。遇雨在曲橋與石板路放慢。",
+    "faq": [
+      [
+        "與彰化溪州公園怎麼取捨？",
+        "想看園林、水景與老樹選萬景藝苑；想安排免費戶外散步可到中央路的彰化溪州公園。"
+      ],
+      [
+        "需要事先聯絡園方嗎？",
+        "團體要預約導覽，或專程為某個分區而來時，可先向園方查詢。"
+      ]
+    ],
+    "address": "彰化縣溪州鄉中山路四段68號",
+    "hours": "08:00–17:00，入場與分區開放依園方公告",
+    "admission": "需購票，票種與團體導覽請洽園方",
+    "access": "自溪州公園出發往中山路四段68號，導航到萬景藝苑木門所在的訪客入口。",
+    "manager": "萬景藝苑",
+    "infoOffice": "",
+    "source": "https://media.taiwan.net.tw/zh-tw/portal/travel/details/attraction_376470000a_000302",
+    "image": "/images/nearby-guides/wanjing-garden.webp",
+    "photoSource": "https://tourism.chcg.gov.tw/AttractionsContent.aspx?chk=16f88b77-dc29-4e68-8388-d1908e579d99&id=257&l=JP",
+    "photoCredit": "彰化縣政府",
+    "officialMap": "",
+    "rating": null
+  },
+  {
+    "slug": "jiulong-banyan",
+    "name": "九龍大榕公",
+    "area": "竹塘鄉",
+    "cardId": "",
+    "tagline": "在百年榕樹下看氣根、渡河地標與樹下信仰",
+    "intro": "九龍大榕公在竹塘田頭村濁水溪堤防旁。榕樹從主幹向四周延出支幹和氣根，形成可步行觀看的樹冠。西螺大橋興建前，渡河返家的居民以這棵樹定位，樹下也逐漸成為聚落信仰場所。",
+    "stay": "35–60 分鐘",
+    "route": [
+      "從入口看整片樹冠，找氣根與水平枝幹。",
+      "往樹下神座方向走，觀察榕樹與信仰空間如何相連。",
+      "親子可接祥龍探索遊戲場，依分齡標示選設施再往回走。"
+    ],
+    "tip": "在步道側邊用廣角拍氣根與樹冠，避開祭拜人群，也別踩上根系。",
+    "faq": [
+      [
+        "為什麼和西螺大橋有關？",
+        "大橋興建前，這棵榕樹是村民渡濁水溪回村時辨認方向的地標。"
+      ],
+      [
+        "可以安排在溪州行程哪一段？",
+        "逛完橋北與溪州市區，可選九龍大榕公作往竹塘的河岸延伸站。"
+      ]
+    ],
+    "address": "彰化縣竹塘鄉田頭村濁水溪堤防旁",
+    "hours": "戶外景點全天開放，遊具依現場開放與分齡標示",
+    "admission": "戶外參觀免費",
+    "access": "自溪州往竹塘田頭村，直接尋找九龍大榕公入口。停車後走園區通道，沿堤防岸側公共道路到達。",
+    "manager": "",
+    "infoOffice": "竹塘鄉公所 04-8972001",
+    "source": "https://tourism.chcg.gov.tw/AttractionsContent.aspx?chk=1e199cbf-ecd3-4305-ae4f-c416d700f3c2&id=454&l=TW",
+    "image": "/images/nearby-guides/jiulong-banyan.webp",
+    "photoSource": "https://tourism.chcg.gov.tw/AttractionsContent.aspx?chk=1e199cbf-ecd3-4305-ae4f-c416d700f3c2&id=454&l=TW",
+    "photoCredit": "彰化縣政府",
+    "officialMap": "",
+    "rating": null
+  },
+  {
+    "slug": "changhua-baibao-village",
+    "name": "彰化百寶村",
+    "area": "埤頭鄉",
+    "cardId": "",
+    "tagline": "走進埤頭老米倉看木樑與彰化物產",
+    "intro": "斗苑西路的黃色老倉庫曾服務埤頭稻米產業。改成物產館後，裡面仍看得到原來的木構屋架，也能從不同鄉鎮的產品認識彰化農產。",
+    "stay": "30–60 分鐘",
+    "route": [
+      "從斗苑西路辨認黃色倉庫，先看牆面和尺度。",
+      "入館後抬頭看木屋架，再沿展示區比較各地特色物產。",
+      "帶孩子想做 DIY 時，查好場次再排下一站。"
+    ],
+    "tip": "從前方人行空間拍黃色外牆。入館後拍木樑可仰角構圖，逛店時留出推車通行。",
+    "faq": [
+      [
+        "下雨適合排這站嗎？",
+        "館內展示與物產區可作雨天停留，先確認當日開館。"
+      ],
+      [
+        "想做 DIY 要怎麼安排？",
+        "先向館方查當日場次、費用及是否需預約，再留足活動時間。"
+      ]
+    ],
+    "address": "彰化縣埤頭鄉斗苑西路92號",
+    "hours": "09:00–17:00，休館及活動場次依館方公告",
+    "admission": "導覽、DIY 與購物依館方及店家公告",
+    "access": "從溪州沿主要道路往埤頭合興聚落，導航到斗苑西路92號。大眾運輸可先查員林客運 6709 與東合興站。",
+    "manager": "",
+    "infoOffice": "彰化縣旅遊資訊網的館方聯絡資訊",
+    "source": "https://tourism.chcg.gov.tw/AttractionsContent.aspx?chk=12ffa385-f0d9-4578-b3cf-c2535d48a30c&id=349&l=TW",
+    "image": "/images/nearby-guides/changhua-baibao-village.webp",
+    "photoSource": "https://tourism.chcg.gov.tw/AttractionsContent.aspx?chk=12ffa385-f0d9-4578-b3cf-c2535d48a30c&id=349&l=TW",
+    "photoCredit": "彰化縣政府",
+    "officialMap": "",
+    "rating": null
+  },
+  {
+    "slug": "xihu-sugar-factory",
+    "name": "溪湖糖廠",
+    "area": "溪湖鎮",
+    "cardId": "",
+    "tagline": "從製糖工場和五分車讀懂彰化糖鐵",
+    "intro": "溪湖糖廠曾以窄軌和工場串起甘蔗運輸與製糖。從彰水路進園後，先看工場和鐵道設施的關係，再按班次決定要不要搭五分車。",
+    "stay": "60–120 分鐘",
+    "route": [
+      "從正門看糖廠招牌，進園先查五分車車次。",
+      "從開放參觀區看製糖工場，對照台車與軌道所在的位置。",
+      "選搭乘五分車，或留在園區吃冰後回到彰水路出口。"
+    ],
+    "tip": "在合法觀景區拍軌道與廠房，把鐵道留給車輛。想拍蒸汽機車，當天先核對台糖公告車種。",
+    "faq": [
+      [
+        "只逛糖廠需要排五分車嗎？",
+        "可先走工場周邊開放區並到冰品部休息，搭車要另外留候車和往返時間。"
+      ],
+      [
+        "可以從溪州直接順遊嗎？",
+        "可以當作跨河路線的北延站；先逛溪州，再經埤頭前往溪湖，時間較短可只選其中一處。"
+      ]
+    ],
+    "address": "彰化縣溪湖鎮彰水路二段762號",
+    "hours": "工場、冰品部與五分車依台糖各區公告",
+    "admission": "五分車及個別體驗依台糖公告購票",
+    "access": "由埤頭往溪湖沿台 19 線走，以彰水路二段762號的正門為導航點。搭車可查糖廠門口停靠班車。",
+    "manager": "台灣糖業股份有限公司",
+    "infoOffice": "",
+    "source": "https://www.taisugar.com.tw/ZOB/Attractions_detail.aspx?n=11582&p=129&s=163",
+    "image": "/images/nearby-guides/xihu-sugar-factory.webp",
+    "photoSource": "https://www.taisugar.com.tw/chinese/Attractions_detail.aspx?n=10048&p=129&s=163",
+    "photoCredit": "台灣糖業",
+    "officialMap": "",
+    "rating": null
   }
 ]
